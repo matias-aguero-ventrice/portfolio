@@ -21,6 +21,7 @@ const es = {
     cta1: "Contactame",
     cta2: "Descargar CV",
     viewCv: "Ver CV",
+    location: "San Juan, Argentina \u00b7 Remoto para Chile",
   },
   about: {
     title: "Sobre m\u00ed",
@@ -254,6 +255,7 @@ const en: Translations = {
     cta1: "Contact me",
     cta2: "Download CV",
     viewCv: "View CV",
+    location: "San Juan, Argentina \u00b7 Remote for Chile",
   },
   about: {
     title: "About me",
