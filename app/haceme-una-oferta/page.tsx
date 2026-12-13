@@ -61,7 +61,7 @@ export default function SecretPage() {
           <a
             href="mailto:valentinmaty6@gmail.com?subject=Vi tu página secreta"
             className="inline-flex items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white"
-            style={{ backgroundColor: "var(--accent)" }}
+            style={{ backgroundColor: "var(--accent-strong)" }}
           >
             Escrib&iacute;me
           </a>

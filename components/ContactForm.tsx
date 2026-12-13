@@ -101,7 +101,7 @@ export function ContactForm() {
         type="submit"
         disabled={status === "sending"}
         className="inline-flex min-h-11 items-center gap-2 rounded-lg px-6 py-2.5 text-sm font-semibold text-white transition-all hover:brightness-110 disabled:opacity-50"
-        style={{ backgroundColor: "var(--accent)" }}
+        style={{ backgroundColor: "var(--accent-strong)" }}
       >
         {status === "sending" ? (
           t.contact.form.sending

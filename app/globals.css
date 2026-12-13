@@ -25,6 +25,7 @@
   --text-secondary: #a1a1aa;
   --accent: #ea580c;
   --accent-hover: #f97316;
+  --accent-strong: #c2410c;
   --accent-glow: rgba(234, 88, 12, 0.15);
   --accent-subtle: rgba(234, 88, 12, 0.08);
 }
@@ -41,6 +42,7 @@
   --text-secondary: #52525b;
   --accent: #ea580c;
   --accent-hover: #c2410c;
+  --accent-strong: #c2410c;
   --accent-glow: rgba(234, 88, 12, 0.1);
   --accent-subtle: rgba(234, 88, 12, 0.05);
 }

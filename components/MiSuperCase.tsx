@@ -168,7 +168,7 @@ export function MiSuperCase() {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
-            style={{ backgroundColor: "var(--accent)" }}
+            style={{ backgroundColor: "var(--accent-strong)" }}
           >
             {c.ctaSite}
             <ArrowUpRight className="h-4 w-4" />
