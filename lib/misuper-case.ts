@@ -34,7 +34,7 @@ export type MiSuperCase = {
 };
 
 const screens = (alts: string[]) =>
-  ["general", "pos", "caja", "inventario", "proveedor-pedidos", "proveedor-whatsapp"].map((name, i) => ({
+  ["inicio", "pos", "caja", "inventario", "proveedor-pedidos", "proveedor-whatsapp", "tienda"].map((name, i) => ({
     src: `/misuper/${name}.webp`,
     alt: alts[i],
   }));
@@ -55,7 +55,7 @@ export const misuperCase: Record<"es" | "en", MiSuperCase> = {
     contextTitle: "El problema",
     context: [
       "Un kiosco, un almacén o una verdulería vende todo el día con una conexión inestable, varios dispositivos en el mismo mostrador y plata en efectivo que tiene que cuadrar al cierre. Un error de unos pocos pesos o una venta cobrada dos veces es un problema real para quien la atiende.",
-      "MiSUPER reúne punto de venta, caja, stock, fiado y facturación electrónica ARCA, con panel web, app de celular y portal para proveedores. Lo diseñé y lo desarrollé yo solo, con foco en una regla: lo que pasa en la caja tiene que ser correcto aunque falle la red, el celular o la pantalla.",
+      "MiSUPER reúne punto de venta, caja, stock, fiado y facturación electrónica ARCA, con panel web, app de celular, portal para proveedores y una página de tienda para que los clientes pidan desde el celular. Lo diseñé y lo desarrollé yo solo, con foco en una regla: lo que pasa en la caja tiene que ser correcto aunque falle la red, el celular o la pantalla.",
     ],
     decisionsTitle: "Seis decisiones que definen el producto",
     problemLabel: "Problema",
@@ -116,20 +116,21 @@ export const misuperCase: Record<"es" | "en", MiSuperCase> = {
     numbers: [
       { value: "+200", label: "migraciones de base de datos, hasta la versión 203" },
       { value: "+8.000", label: "pruebas automáticas (unitarias y de extremo a extremo)" },
-      { value: "3", label: "superficies: app de celular, panel web y portal de proveedores" },
+      { value: "4", label: "superficies: app de celular, panel web, portal de proveedores y tienda pública" },
     ],
     screensTitle: "El producto",
     screens: screens([
-      "Vista general: punto de venta, caja y portal del proveedor",
+      "Inicio: ventas del día frente a ayer, caja, stock bajo y lo que hay que hacer hoy",
       "Punto de venta: cobro rápido con escaneo y stock a la vista",
       "Caja: turno, gastos y corte en un solo lugar",
       "Inventario: stock, costos y márgenes por producto",
       "Portal del proveedor: pedidos de sus clientes",
       "Pedidos por WhatsApp interpretados automáticamente",
+      "Mi tienda: la página del comercio para que le pidan desde el celular",
     ]),
     pendingTitle: "Lo que todavía no está resuelto",
     pending: [
-      "Las lecturas por rol son gruesas: hoy no se puede ocultar el costo de los productos al cajero sin un permiso por columna o una vista.",
+      "El costo y el margen ya no se muestran en las pantallas del cajero, pero el dato sigue siendo legible desde la base: la seguridad por filas no filtra columnas, así que ocultarlo del todo requiere separar el costo en otra tabla o servir el catálogo por una vista.",
       "Las reglas de la base se probaron contra Postgres 16 con simulaciones de Supabase, pero no contra la base de producción real.",
       "Los tutoriales en video solo cubren el panel web; la app de celular todavía no tiene los suyos.",
     ],
@@ -151,7 +152,7 @@ export const misuperCase: Record<"es" | "en", MiSuperCase> = {
     contextTitle: "The problem",
     context: [
       "A kiosk, grocery store or greengrocer sells all day on an unstable connection, with several devices at the same counter and cash that has to add up at closing. A few pesos off, or one sale charged twice, is a real problem for whoever runs the till.",
-      "MiSUPER brings together point of sale, cash register, stock, store credit and ARCA electronic invoicing, with a web dashboard, a mobile app and a supplier portal. I designed and built it alone, around one rule: what happens at the till has to be correct even if the network, the phone or the screen fails.",
+      "MiSUPER brings together point of sale, cash register, stock, store credit and ARCA electronic invoicing, with a web dashboard, a mobile app, a supplier portal and a store page so customers can order from their phone. I designed and built it alone, around one rule: what happens at the till has to be correct even if the network, the phone or the screen fails.",
     ],
     decisionsTitle: "Six decisions that define the product",
     problemLabel: "Problem",
@@ -212,20 +213,21 @@ export const misuperCase: Record<"es" | "en", MiSuperCase> = {
     numbers: [
       { value: "200+", label: "database migrations, up to version 203" },
       { value: "8,000+", label: "automated tests (unit and end-to-end)" },
-      { value: "3", label: "surfaces: mobile app, web dashboard and supplier portal" },
+      { value: "4", label: "surfaces: mobile app, web dashboard, supplier portal and public store" },
     ],
     screensTitle: "The product",
     screens: screens([
-      "Overview: point of sale, cash register and supplier portal",
+      "Home: today's sales vs. yesterday, cash register, low stock and today's to-dos",
       "Point of sale: fast checkout with scanning and live stock",
       "Cash register: shift, expenses and closing in one place",
       "Inventory: stock, costs and margins per product",
       "Supplier portal: orders from their customers",
       "WhatsApp orders interpreted automatically",
+      "My store: the shop's own page so customers can order from their phone",
     ]),
     pendingTitle: "What is still unresolved",
     pending: [
-      "Read permissions by role are coarse: today the product cost can't be hidden from the cashier without a column-level permission or a view.",
+      "Cost and margin are no longer shown on the cashier's screens, but the data is still readable from the database: row-level security doesn't filter columns, so hiding it completely means moving cost to a separate table or serving the catalog through a view.",
       "The database rules were tested against Postgres 16 with Supabase stand-ins, not against the real production database.",
       "The video tutorials only cover the web dashboard; the mobile app doesn't have its own yet.",
     ],

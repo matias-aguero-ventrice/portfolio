@@ -75,7 +75,7 @@ export function Projects() {
       featured: {
         label: t.projects.misuper.featured,
         highlights: t.projects.misuper.highlights,
-        slides: ["general", "pos", "caja", "inventario", "proveedor-pedidos", "proveedor-whatsapp"].map((name, i) => ({
+        slides: ["inicio", "pos", "caja", "inventario", "proveedor-pedidos", "proveedor-whatsapp", "tienda"].map((name, i) => ({
           src: `/misuper/${name}.webp`,
           alt: t.projects.misuper.slides[i],
         })),
