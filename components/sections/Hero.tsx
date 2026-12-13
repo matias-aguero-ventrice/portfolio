@@ -129,7 +129,7 @@ export function Hero() {
             variants={fadeUp}
           >
             <MapPin className="h-4 w-4 shrink-0" />
-            <span>{personalInfo.location}</span>
+            <span>{t.hero.location}</span>
           </motion.div>
 
           {/* CTAs con efecto magnético */}
