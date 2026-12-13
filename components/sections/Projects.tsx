@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
@@ -27,6 +28,7 @@ type ProjectData = {
   tags: string[];
   footer?: string;
   link?: { text: string; url: string };
+  caseLink?: { text: string; href: string };
   featured?: {
     label: string;
     highlights: string[];
@@ -69,6 +71,7 @@ export function Projects() {
       badge: { text: t.projects.badges.production, color: "green" },
       tags: ["Next.js", "React Native / Expo", "TypeScript", "Supabase / PostgreSQL", "Mercado Pago", "ARCA", "Playwright"],
       link: { text: t.projects.misuper.viewSite, url: "https://www.misuper.ar" },
+      caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/misuper" },
       featured: {
         label: t.projects.misuper.featured,
         highlights: t.projects.misuper.highlights,
@@ -199,11 +202,21 @@ export function Projects() {
                     <div className="mt-auto pt-5">
                       <RolYStack role={project.role} roleLabel={t.projects.roleLabel} tags={project.tags} />
                     </div>
-                    {project.link && (
-                      <a href={project.link.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium transition-colors hover:text-[var(--accent)]" style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}>
-                        {project.link.text}
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
+                    {(project.caseLink || project.link) && (
+                      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-3" style={{ borderColor: "var(--border)" }}>
+                        {project.caseLink && (
+                          <Link href={project.caseLink.href} className="inline-flex items-center gap-1 text-sm font-semibold transition-colors hover:text-[var(--accent)]" style={{ color: "var(--accent)" }}>
+                            {project.caseLink.text}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
+                        )}
+                        {project.link && (
+                          <a href={project.link.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium transition-colors hover:text-[var(--accent)]" style={{ color: "var(--text-primary)" }}>
+                            {project.link.text}
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </a>
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>

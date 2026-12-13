@@ -1,0 +1,189 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { LangToggle } from "@/components/LangToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { useI18n } from "@/lib/i18n";
+import { misuperCase } from "@/lib/misuper-case";
+
+const sectionTitle = "text-2xl font-bold tracking-tight sm:text-3xl";
+
+export function MiSuperCase() {
+  const { locale } = useI18n();
+  const c = misuperCase[locale];
+
+  return (
+    <div style={{ backgroundColor: "var(--background)", color: "var(--text-primary)" }}>
+      <header
+        className="sticky top-0 z-30 border-b backdrop-blur"
+        style={{ borderColor: "var(--border)", backgroundColor: "color-mix(in srgb, var(--background) 85%, transparent)" }}
+      >
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6">
+          <Link
+            href="/#proyectos"
+            className="inline-flex items-center gap-2 text-sm transition-colors hover:text-[var(--accent)]"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {c.back}
+          </Link>
+          <div className="flex items-center gap-1">
+            <LangToggle />
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+          {c.eyebrow}
+        </p>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{c.title}</h1>
+        <p className="mt-4 max-w-2xl text-lg" style={{ color: "var(--text-secondary)" }}>
+          {c.tagline}
+        </p>
+
+        <dl
+          className="mt-8 grid gap-4 rounded-xl border p-5 sm:grid-cols-2"
+          style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+        >
+          {(["role", "status", "stack", "site"] as const).map((key) => (
+            <div key={key} className={key === "stack" ? "sm:col-span-2" : undefined}>
+              <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
+                {c.metaLabels[key]}
+              </dt>
+              <dd className="mt-1 text-sm font-medium">{c.meta[key]}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className="mt-14">
+          <h2 className={sectionTitle}>{c.contextTitle}</h2>
+          <div className="mt-4 space-y-4" style={{ color: "var(--text-secondary)" }}>
+            {c.context.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className={sectionTitle}>{c.decisionsTitle}</h2>
+          <ol className="mt-6 space-y-6">
+            {c.decisions.map((d, i) => (
+              <li
+                key={d.title}
+                className="rounded-xl border p-5 sm:p-6"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                <h3 className="flex items-baseline gap-3 text-lg font-semibold">
+                  <span className="font-mono text-sm" style={{ color: "var(--accent)" }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {d.title}
+                </h3>
+                <dl className="mt-4 space-y-3 text-sm">
+                  {(
+                    [
+                      [c.problemLabel, d.problem],
+                      [c.decisionLabel, d.decision],
+                      [c.resultLabel, d.result],
+                    ] as const
+                  ).map(([label, text]) => (
+                    <div key={label}>
+                      <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                        {label}
+                      </dt>
+                      <dd className="mt-1" style={{ color: "var(--text-secondary)" }}>
+                        {text}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-14">
+          <h2 className={sectionTitle}>{c.numbersTitle}</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-3">
+            {c.numbers.map((n) => (
+              <div
+                key={n.label}
+                className="rounded-xl border p-5"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                <p className="text-3xl font-bold" style={{ color: "var(--accent)" }}>
+                  {n.value}
+                </p>
+                <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>
+                  {n.label}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-secondary)" }}>
+            {c.numbersNote}
+          </p>
+        </section>
+
+        <section className="mt-14">
+          <h2 className={sectionTitle}>{c.screensTitle}</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {c.screens.map((s) => (
+              <figure
+                key={s.src}
+                className="overflow-hidden rounded-xl border"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+              >
+                <div className="relative aspect-[16/10] w-full">
+                  <Image src={s.src} alt={s.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-contain" />
+                </div>
+                <figcaption className="border-t px-4 py-3 text-xs" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                  {s.alt}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className={sectionTitle}>{c.pendingTitle}</h2>
+          <ul className="mt-4 space-y-2" style={{ color: "var(--text-secondary)" }}>
+            {c.pending.map((p) => (
+              <li key={p} className="flex items-start gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <div className="mt-14 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="https://www.misuper.ar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
+            style={{ backgroundColor: "var(--accent)" }}
+          >
+            {c.ctaSite}
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <Link
+            href="/#contacto"
+            className="inline-flex items-center justify-center rounded-lg border px-6 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            style={{ borderColor: "var(--border)" }}
+          >
+            {c.ctaContact}
+          </Link>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
