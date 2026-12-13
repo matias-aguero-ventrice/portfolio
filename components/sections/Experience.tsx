@@ -54,6 +54,15 @@ export function Experience() {
                       </li>
                     ))}
                   </ul>
+
+                  <div className="mt-5 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "var(--text-secondary)" }}>Stack</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {exp.tags.map((tag) => (
+                        <span key={tag} className="rounded-md px-2 py-0.5 text-xs" style={{ backgroundColor: "var(--background)", color: "var(--text-secondary)" }}>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
                 </article>
               </motion.div>
             ))}

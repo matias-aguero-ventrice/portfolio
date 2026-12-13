@@ -30,7 +30,7 @@ Ya hay una tarjeta nueva en `main`. Falta subirla de nivel:
 ## Del portafolio de Orlando Zárraga (orlando-zarraga-portfolio.vercel.app)
 - [ ] Cifras en la presentación (endpoints, tests, commits, productos) en lugar de adjetivos. Para este sitio: solo las verificables.
 - [ ] Experiencia con logros resumidos y botón "Ver más logros (N)" que despliega el resto.
-- [ ] Etiquetas de tecnología por cada puesto en Experiencia.
+- [x] Etiquetas de tecnología por cada puesto en Experiencia.
 - [ ] Enlaces "Sitio" / "App" por puesto o proyecto, solo cuando son públicos.
 - [ ] Menú de descarga del CV con versión en español e inglés (hoy hay un solo PDF en español).
 - [ ] Foto o ilustración en el hero, con fondo animado sutil. Ya existe `public/profile.png`; revisar si se usa.
