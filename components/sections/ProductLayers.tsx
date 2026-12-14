@@ -123,7 +123,7 @@ export function ProductLayers() {
           </div>
 
           {/* Detalle de la parte activa */}
-          <div className="relative flex min-h-[520px] flex-col p-5 sm:p-8 lg:col-span-3" aria-live="polite">
+          <div className="relative flex min-h-[520px] min-w-0 flex-col p-5 sm:p-8 lg:col-span-3" aria-live="polite">
             <div
               className="pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/4 -translate-y-1/4"
               style={{ background: "radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)" }}

@@ -205,22 +205,22 @@ function DataPreview({ locale }: { locale: Locale }) {
     <div className="flex h-full flex-col justify-center gap-4 px-4">
       <div className="flex items-center">
         {tables.map((tb, i) => (
-          <div key={tb.name} className="flex flex-1 items-center">
+          <div key={tb.name} className="flex min-w-0 flex-1 items-center">
             <motion.div
-              className="w-full overflow-hidden rounded-lg border"
+              className="w-full min-w-0 overflow-hidden rounded-lg border"
               style={{ borderColor: "var(--border)", backgroundColor: "var(--surface)" }}
               initial={reduce ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: i * 0.2 }}
             >
-              <div className="px-2 py-1 font-mono text-[10px] font-semibold sm:text-xs" style={{ backgroundColor: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>
+              <div className="truncate px-1.5 py-1 font-mono text-[9px] font-semibold min-[400px]:px-2 min-[400px]:text-[10px] sm:text-xs" style={{ backgroundColor: "color-mix(in srgb, var(--accent) 14%, transparent)", color: "var(--accent)" }}>
                 {tb.name}
               </div>
               {tb.fields.map((f, k) => {
                 const t0 = lit[`${i}-${k}`];
                 const o = t0 !== undefined ? kf(T, [[t0, 0], [t0 + 0.15, 0.28], [t0 + 0.9, 0.28], [t0 + 1.1, 0]]) : null;
                 return (
-                  <div key={f} className="relative flex items-center justify-between border-t px-2 py-1 font-mono text-[10px] sm:text-xs" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                  <div key={f} className="relative flex min-w-0 items-center justify-between gap-1 border-t px-1.5 py-1 font-mono text-[9px] min-[400px]:px-2 min-[400px]:text-[10px] sm:text-xs" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
                     {o && !reduce && (
                       <motion.span
                         className="pointer-events-none absolute inset-0"
@@ -229,7 +229,7 @@ function DataPreview({ locale }: { locale: Locale }) {
                         transition={loop(T, o.times)}
                       />
                     )}
-                    <span className="relative truncate">{f}</span>
+                    <span className="relative min-w-0 truncate">{f}</span>
                     {k === 0 && <span className="relative" style={{ color: "var(--accent)" }}>PK</span>}
                     {k === 1 && i > 0 && <span className="relative" style={{ color: "var(--accent)" }}>FK</span>}
                   </div>
@@ -237,7 +237,7 @@ function DataPreview({ locale }: { locale: Locale }) {
               })}
             </motion.div>
             {i < tables.length - 1 && (
-              <span className="relative mx-1 h-px w-3 shrink-0 sm:w-6" style={{ backgroundColor: "var(--accent)" }}>
+              <span className="relative mx-0.5 h-px w-2 shrink-0 min-[400px]:mx-1 min-[400px]:w-3 sm:w-6" style={{ backgroundColor: "var(--accent)" }}>
                 {!reduce && (() => {
                   const d = kf(T, [[travel[i], 0], [travel[i] + 0.5, 100]]);
                   const dO = kf(T, [[travel[i] - 0.01, 0], [travel[i], 1], [travel[i] + 0.48, 1], [travel[i] + 0.5, 0]]);
