@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Github, Star, GitFork, Code, Clock } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { personalInfo } from "@/lib/data";

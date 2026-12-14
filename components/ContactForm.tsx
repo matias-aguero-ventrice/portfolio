@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { Send, CheckCircle, AlertCircle } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 

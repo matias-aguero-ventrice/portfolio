@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { X, Download, ExternalLink, Eye } from "lucide-react";
 
 /* Modal que se renderiza via portal para evitar problemas con transform parents */

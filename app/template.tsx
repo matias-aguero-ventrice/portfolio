@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 
 /* Transicion de entrada entre paginas. La portada no se anima para no retrasar el LCP. */
 export default function Template({ children }: { children: React.ReactNode }) {

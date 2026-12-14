@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { I18nProvider } from "@/lib/i18n";
 import { GlobalExtras } from "@/components/GlobalExtras";
+import { MotionProvider } from "@/components/MotionProvider";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -95,7 +96,7 @@ export default function RootLayout({
       <body>
         <GlobalExtras />
         <Analytics />
-        <ThemeProvider><I18nProvider>{children}</I18nProvider></ThemeProvider>
+        <ThemeProvider><I18nProvider><MotionProvider>{children}</MotionProvider></I18nProvider></ThemeProvider>
       </body>
     </html>
   );

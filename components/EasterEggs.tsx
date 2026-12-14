@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 
 /* Secuencia Konami: arriba arriba abajo abajo izq der izq der B A */
 const KONAMI = [
