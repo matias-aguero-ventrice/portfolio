@@ -26,6 +26,15 @@ const fadeUp = {
   },
 };
 
+/* La foto es el LCP: se desliza pero no parte invisible (opacity 0 retrasaba su render) */
+const slideUp = {
+  hidden: { y: 20 },
+  visible: {
+    y: 0,
+    transition: { type: "spring" as const, stiffness: 100, damping: 20 },
+  },
+};
+
 const stagger = {
   visible: {
     transition: { staggerChildren: 0.12 },
@@ -60,7 +69,7 @@ export function Hero() {
         {/* Foto de perfil */}
         <motion.div
           className="flex justify-center"
-          variants={fadeUp}
+          variants={slideUp}
         >
           <div className="accent-glow relative h-[200px] w-[200px] overflow-hidden rounded-full sm:h-[260px] sm:w-[260px] md:h-[320px] md:w-[320px]"
             style={{
@@ -73,6 +82,7 @@ export function Hero() {
               fill
               className="object-cover"
               priority
+              fetchPriority="high"
               sizes="(max-width: 640px) 200px, (max-width: 768px) 260px, 320px"
             />
           </div>
@@ -141,7 +151,7 @@ export function Hero() {
               <a
                 href="#contacto"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 sm:w-auto"
-                style={{ backgroundColor: "var(--accent)" }}
+                style={{ backgroundColor: "var(--accent-strong)" }}
               >
                 {t.hero.cta1}
               </a>

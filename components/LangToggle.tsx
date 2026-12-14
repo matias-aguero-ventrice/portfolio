@@ -11,7 +11,7 @@ export function LangToggle() {
       onClick={() => setLocale(locale === "es" ? "en" : "es")}
       className="rounded-md border px-2 py-1 text-[10px] font-bold uppercase tracking-wider transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
       style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}
-      aria-label={locale === "es" ? "Switch to English" : "Cambiar a Español"}
+      aria-label={locale === "es" ? "EN: Switch to English" : "ES: Cambiar a Español"}
     >
       {locale === "es" ? "EN" : "ES"}
     </button>
