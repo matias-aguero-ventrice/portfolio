@@ -111,7 +111,7 @@ const es = {
     site: {
       role: "Dise\u00f1o y desarrollo",
       subtitle: "Portfolio profesional",
-      description: "Sitio que est\u00e1s viendo. Construido con Next.js 15, TypeScript, Tailwind CSS y shadcn/ui. Pensado mobile-first, con Lighthouse >95 en performance.",
+      description: "Sitio que est\u00e1s viendo. Construido con Next.js 15, TypeScript, Tailwind CSS y shadcn/ui. Pensado mobile-first, con 100 en Lighthouse de accesibilidad, mejores pr\u00e1cticas y SEO.",
     },
   },
   stack: {
@@ -346,7 +346,7 @@ const en: Translations = {
     site: {
       role: "Design and development",
       subtitle: "Professional portfolio",
-      description: "The site you're viewing. Built with Next.js 15, TypeScript, Tailwind CSS, and shadcn/ui. Mobile-first, with Lighthouse >95 in performance.",
+      description: "The site you're viewing. Built with Next.js 15, TypeScript, Tailwind CSS, and shadcn/ui. Mobile-first, with a Lighthouse score of 100 in accessibility, best practices and SEO.",
     },
   },
   stack: {
