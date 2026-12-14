@@ -7,6 +7,7 @@ import { Projects } from "@/components/sections/Projects";
 import { Stack } from "@/components/sections/Stack";
 import { Experience } from "@/components/sections/Experience";
 import { Education } from "@/components/sections/Education";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
@@ -21,7 +22,6 @@ const EasterEggs = dynamic(() => import("@/components/EasterEggs").then((m) => m
 const PresentationMode = dynamic(() => import("@/components/PresentationMode").then((m) => m.PresentationMode));
 const ChatBot = dynamic(() => import("@/components/ChatBot").then((m) => m.ChatBot));
 const GitHubStats = dynamic(() => import("@/components/sections/GitHubStats").then((m) => m.GitHubStats));
-const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then((m) => m.Testimonials));
 const PageLoader = dynamic(() => import("@/components/PageLoader").then((m) => m.PageLoader));
 
 export default function Home() {
