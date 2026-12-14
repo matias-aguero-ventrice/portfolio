@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://matiasaguero.dev/sitemap.xml",
+    sitemap: "https://www.matiasaguero.dev/sitemap.xml",
   };
 }

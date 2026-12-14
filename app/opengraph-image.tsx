@@ -1,10 +1,11 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-export const alt = "Matias Aguero Ventrice - Head of Product & Operations";
+export const alt = "Matías Agüero Ventrice — Head of Product & Operations";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+/* Pensada para verse bien en miniatura (WhatsApp, LinkedIn, Slack):
+   texto grande y alto contraste. */
 export default async function OGImage() {
   return new ImageResponse(
     (
@@ -13,100 +14,47 @@ export default async function OGImage() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
           alignItems: "center",
           backgroundColor: "#0a0a0a",
+          padding: "0 80px",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Barra decorativa naranja superior */}
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 10, backgroundColor: "#ea580c", display: "flex" }} />
         <div
           style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 4,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 300,
+            height: 300,
+            borderRadius: 56,
             backgroundColor: "#ea580c",
-          }}
-        />
-
-        {/* Iniciales */}
-        <div
-          style={{
-            position: "absolute",
-            top: 40,
-            left: 60,
-            fontSize: 24,
-            fontWeight: 700,
-            color: "#ea580c",
-            letterSpacing: "-0.02em",
+            color: "#0a0a0a",
+            fontSize: 170,
+            fontWeight: 800,
+            letterSpacing: "-0.04em",
+            flexShrink: 0,
           }}
         >
           MA
         </div>
-
-        {/* Contenido principal */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            gap: 16,
-          }}
-        >
-          {/* Circulo con iniciales como placeholder (la foto no se puede cargar en edge) */}
-          <div
-            style={{
-              width: 120,
-              height: 120,
-              borderRadius: "50%",
-              backgroundColor: "#18181b",
-              border: "3px solid #ea580c",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 48,
-              fontWeight: 700,
-              color: "#fafafa",
-            }}
-          >
-            MA
+        <div style={{ display: "flex", flexDirection: "column", marginLeft: 70, flex: 1 }}>
+          <div style={{ display: "flex", fontSize: 96, fontWeight: 800, color: "#fafafa", letterSpacing: "-0.03em", lineHeight: 1.02 }}>
+            Matías Agüero
           </div>
-
-          <div
-            style={{
-              fontSize: 48,
-              fontWeight: 700,
-              color: "#fafafa",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Matias Aguero Ventrice
+          <div style={{ display: "flex", marginTop: 26, fontSize: 46, fontWeight: 700, color: "#ea580c", lineHeight: 1.15 }}>
+            Head of Product &amp; Operations
           </div>
-
-          <div
-            style={{
-              fontSize: 24,
-              color: "#a1a1aa",
-            }}
-          >
-            Head of Product & Operations
+          <div style={{ display: "flex", marginTop: 22, fontSize: 32, color: "#d4d4d8", lineHeight: 1.3 }}>
+            Producto, operaciones y software
           </div>
-
-          <div
-            style={{
-              fontSize: 18,
-              color: "#ea580c",
-              marginTop: 8,
-            }}
-          >
-            San Juan, Argentina
+          <div style={{ display: "flex", marginTop: 38, fontSize: 30, color: "#a1a1aa" }}>
+            matiasaguero.dev
           </div>
         </div>
       </div>
     ),
-    { ...size }
+    { ...size },
   );
 }
