@@ -10,6 +10,9 @@ export const propitalCase: Record<"es" | "en", CaseStudyContent> = {
     title: "Propital Codebase",
     tagline: "El monorepo de un grupo PropTech, donde personas y agentes de IA trabajan con las mismas reglas.",
     illustrates: "Poner reglas que valen igual para personas y agentes de IA, con fricción solo donde no hay vuelta atrás.",
+    ownership: "Contribuyente al repositorio. Las decisiones son del equipo.",
+    evidence: "Contrastado con el repositorio privado. Sin cifras, rutas internas ni nombres.",
+    reviewed: "Diciembre de 2026",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Contribuyente al repositorio",
@@ -136,6 +139,9 @@ export const propitalCase: Record<"es" | "en", CaseStudyContent> = {
     title: "Propital Codebase",
     tagline: "The monorepo of a PropTech group, where people and AI agents work under the same rules.",
     illustrates: "Setting rules that apply equally to people and AI agents, with friction only where there is no way back.",
+    ownership: "Repository contributor. The decisions are the team's.",
+    evidence: "Checked against the private repository. No figures, internal paths or names.",
+    reviewed: "December 2026",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Repository contributor",

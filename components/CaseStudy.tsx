@@ -86,7 +86,33 @@ export function CaseStudy({
               <dd className="mt-1 text-sm font-medium">{c.meta[key]}</dd>
             </div>
           ))}
+          {(c.ownership || c.evidence) && (
+            <div className="grid gap-4 border-t pt-4 sm:col-span-2 sm:grid-cols-2" style={{ borderColor: "var(--border)" }}>
+              {c.ownership && (
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
+                    {es ? "Autoría" : "Ownership"}
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium">{c.ownership}</dd>
+                </div>
+              )}
+              {c.evidence && (
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
+                    {es ? "Evidencia" : "Evidence"}
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium">{c.evidence}</dd>
+                </div>
+              )}
+            </div>
+          )}
         </dl>
+        {c.reviewed && (
+          <p className="mt-2 text-xs" style={{ color: "var(--text-secondary)" }}>
+            {es ? "Última revisión: " : "Last reviewed: "}
+            {c.reviewed}
+          </p>
+        )}
 
         <section className="mt-14">
           <h2 className={sectionTitle}>{c.contextTitle}</h2>
