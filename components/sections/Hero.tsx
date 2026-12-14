@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m as motion } from "framer-motion";
 import { MapPin, Github, Linkedin, Mail, Download, ChevronDown } from "lucide-react";
 import { TypingText } from "@/components/TypingText";
 import { MagneticButton } from "@/components/MagneticButton";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useInView, useReducedMotion } from "framer-motion";
 import { LayoutTemplate, Workflow, Database, Plug, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { TextScramble } from "@/components/TextScramble";
 import { useI18n } from "@/lib/i18n";

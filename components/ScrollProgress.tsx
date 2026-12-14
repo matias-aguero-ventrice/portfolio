@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { m as motion, useScroll, useSpring } from "framer-motion";
 
 /* Barra naranja finita que muestra el progreso de scroll */
 export function ScrollProgress() {

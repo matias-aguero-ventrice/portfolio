@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m as motion, useReducedMotion } from "framer-motion";
 import { BellRing, Check, ClipboardList, GitBranch, Lock, MousePointer2, ShieldCheck } from "lucide-react";
 
 /* Mini maquetas animadas de cada capa: una idea visual de lo que se explica, para que el cliente se lo imagine.

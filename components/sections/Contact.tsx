@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m as motion, AnimatePresence } from "framer-motion";
 import { Mail, MessageCircle, Linkedin, Check, Copy } from "lucide-react";
 import { WhatsAppQR } from "@/components/QRCode";
 import { VCardButton } from "@/components/VCardButton";
