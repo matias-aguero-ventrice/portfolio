@@ -11,7 +11,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     tagline: "Un CRM inmobiliario de marca blanca que opera dos marcas y muchas oficinas desde una sola base de código.",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
-      role: "Responsable del repositorio · más de 400 pull requests integrados",
+      role: "Responsable del repositorio",
       status: "En producción",
       stack: "Next.js 16, React, TypeScript, Supabase / PostgreSQL (RLS), Mercado Pago, Upstash, Sentry, Jest, Playwright",
       site: "",
@@ -108,7 +108,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     tagline: "A white-label real-estate CRM that runs two brands and many offices from a single codebase.",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
-      role: "Repository owner · 400+ pull requests merged",
+      role: "Repository owner",
       status: "In production",
       stack: "Next.js 16, React, TypeScript, Supabase / PostgreSQL (RLS), Mercado Pago, Upstash, Sentry, Jest, Playwright",
       site: "",
