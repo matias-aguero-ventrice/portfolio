@@ -236,10 +236,10 @@ export function Projects() {
               <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>{project.description}</p>
 
               {project.metrics && (
-                <div className="mt-5 grid grid-cols-3 gap-3 rounded-lg border p-3" style={{ borderColor: "var(--border)", backgroundColor: "var(--background)" }}>
-                  {project.metrics.map((metric) => (
+                <div className="mt-5 grid gap-3 rounded-lg border p-3" style={{ gridTemplateColumns: `repeat(${project.metrics.length}, minmax(0, 1fr))`, borderColor: "var(--border)", backgroundColor: "var(--background)" }}>
+                  {project.metrics.map((metric, _i, all) => (
                     <div key={metric.label} className="text-center">
-                      <AnimatedCounter value={metric.value} className="block font-mono text-base font-bold sm:text-lg" style={{ color: "var(--accent)" }} />
+                      <AnimatedCounter value={metric.value} className={`block font-mono font-bold ${all.length === 1 ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`} style={{ color: "var(--accent)" }} />
                       <p className="text-[11px] leading-tight" style={{ color: "var(--text-secondary)" }}>{metric.label}</p>
                     </div>
                   ))}
