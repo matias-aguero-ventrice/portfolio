@@ -71,7 +71,7 @@ export function Hero() {
         <motion.div className="md:col-span-2 md:row-span-2" variants={slideUp}>
           <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
             <div className="relative flex h-full flex-col items-center justify-center gap-5 text-center">
-              <div className="accent-glow relative h-[132px] w-[132px] overflow-hidden rounded-full sm:h-[200px] sm:w-[200px] md:h-[240px] md:w-[240px]"
+              <div className="accent-glow relative h-[192px] w-[192px] overflow-hidden rounded-full sm:h-[200px] sm:w-[200px] md:h-[240px] md:w-[240px]"
                 style={{ border: "3px solid var(--accent)" }}
               >
                 <Image
@@ -81,7 +81,7 @@ export function Hero() {
                   className="object-cover"
                   priority
                   fetchPriority="high"
-                  sizes="(max-width: 640px) 132px, (max-width: 768px) 200px, 240px"
+                  sizes="(max-width: 640px) 192px, (max-width: 768px) 200px, 240px"
                 />
               </div>
               <div className="flex flex-col items-center gap-2">
