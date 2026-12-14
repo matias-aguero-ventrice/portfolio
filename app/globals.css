@@ -23,6 +23,8 @@
   --border-hover: #3f3f46;
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
+  --tone-ok: #4ade80;
+  --tone-warn: #fbbf24;
   --accent: #ea580c;
   --accent-hover: #f97316;
   --accent-strong: #c2410c;
@@ -40,6 +42,8 @@
   --border-hover: #d4d4d8;
   --text-primary: #18181b;
   --text-secondary: #52525b;
+  --tone-ok: #15803d;
+  --tone-warn: #b45309;
   --accent: #ea580c;
   --accent-hover: #c2410c;
   --accent-strong: #c2410c;

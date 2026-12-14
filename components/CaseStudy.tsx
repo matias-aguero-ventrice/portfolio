@@ -118,7 +118,7 @@ export function CaseStudy({
             <h2 className={sectionTitle}>{c.diagram.title}</h2>
             <ol className="mt-6 space-y-0">
               {c.diagram.steps.map((st, i, arr) => {
-                const color = st.tone === "ok" ? "#16a34a" : st.tone === "warn" ? "#d97706" : st.tone === "muted" ? "var(--text-secondary)" : "var(--accent-strong)";
+                const color = st.tone === "ok" ? "var(--tone-ok)" : st.tone === "warn" ? "var(--tone-warn)" : st.tone === "muted" ? "var(--text-secondary)" : "var(--accent-strong)";
                 return (
                   <li key={st.title} className="relative flex gap-4 pb-6 last:pb-0">
                     {i < arr.length - 1 && (
