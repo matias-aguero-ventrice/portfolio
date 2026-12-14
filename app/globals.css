@@ -174,3 +174,54 @@ body::after {
 .light body::after {
   opacity: 0.03;
 }
+
+/* ===================================================
+   Animaciones ligadas al scroll (CSS puro, sin JavaScript).
+   Solo en navegadores que soportan animation-timeline y sin "reducir movimiento".
+   =================================================== */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* El contenido del hero se aleja y se atenua al bajar */
+    @keyframes hero-out {
+      to { transform: translateY(70px) scale(0.97); opacity: 0.25; }
+    }
+    .scroll-hero-out {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 85vh;
+    }
+
+    /* El glow del fondo se mueve mas lento que el contenido (parallax) */
+    @keyframes glow-drift {
+      to { transform: translateY(160px); }
+    }
+    .scroll-drift {
+      animation: glow-drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* Los separadores se dibujan de izquierda a derecha al entrar en pantalla */
+    @keyframes divider-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-divider {
+      transform-origin: left center;
+      animation: divider-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Las capturas se "abren" (recorte + escala) al entrar */
+    @keyframes shot-in {
+      from { clip-path: inset(6% 5% round 12px); transform: scale(0.96); }
+      to { clip-path: inset(0 0 round 12px); transform: scale(1); }
+    }
+    .scroll-shot {
+      animation: shot-in ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
