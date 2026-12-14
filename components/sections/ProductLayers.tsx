@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-mot
 import { LayoutTemplate, Workflow, Database, Plug, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { TextScramble } from "@/components/TextScramble";
 import { useI18n } from "@/lib/i18n";
+import { LayerPreview } from "./LayerPreviews";
 
 const pad = (n: number) => String(n + 1).padStart(2, "0");
 const icons = [LayoutTemplate, Workflow, Database, Plug];
@@ -123,7 +124,7 @@ export function ProductLayers() {
           </div>
 
           {/* Detalle de la parte activa */}
-          <div className="relative flex min-h-[320px] flex-col p-5 sm:p-8 lg:col-span-3" aria-live="polite">
+          <div className="relative flex min-h-[520px] flex-col p-5 sm:p-8 lg:col-span-3" aria-live="polite">
             <div
               className="pointer-events-none absolute top-0 right-0 h-64 w-64 translate-x-1/4 -translate-y-1/4"
               style={{ background: "radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)" }}
@@ -139,7 +140,7 @@ export function ProductLayers() {
                 transition={{ duration: 0.3 }}
               >
                 <div className="flex items-start justify-between">
-                  <span className="font-mono text-6xl leading-none font-bold tabular-nums" style={{ color: "var(--accent)", opacity: 0.35 }} aria-hidden="true">
+                  <span className="font-mono text-4xl leading-none font-bold tabular-nums" style={{ color: "var(--accent)", opacity: 0.35 }} aria-hidden="true">
                     {pad(active)}
                   </span>
                   <span className="grid h-12 w-12 place-items-center rounded-xl border" style={{ borderColor: "var(--border)", backgroundColor: "var(--background)" }}>
@@ -147,10 +148,12 @@ export function ProductLayers() {
                   </span>
                 </div>
 
-                <h3 className="mt-6 text-2xl font-bold sm:text-3xl" style={{ color: "var(--text-primary)" }}>{current.name}</h3>
+                <h3 className="mt-4 text-2xl font-bold sm:text-3xl" style={{ color: "var(--text-primary)" }}>{current.name}</h3>
                 <p className="mt-3 max-w-lg text-base leading-relaxed" style={{ color: "var(--text-secondary)" }}>{current.detail}</p>
 
-                <div className="mt-6 flex flex-wrap gap-2">
+                <LayerPreview index={active} locale={locale === "es" ? "es" : "en"} />
+
+                <div className="mt-5 flex flex-wrap gap-2">
                   {current.tags.map((tag, k) => (
                     <motion.span
                       key={tag}
