@@ -232,3 +232,24 @@ main > section:nth-of-type(n + 2) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
 }
+
+/* Idioma de las secciones renderizadas en el servidor (components/Bilingual.tsx) */
+html:not([data-lang="en"]) [data-l="en"],
+html[data-lang="en"] [data-l="es"] {
+  display: none;
+}
+
+/* Entrada al hacer scroll, solo con CSS y solo desplazamiento (sin opacidad: mantiene el contraste medible) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise-in {
+      from { transform: translateY(24px); }
+      to { transform: translateY(0); }
+    }
+    .reveal {
+      animation: rise-in ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
