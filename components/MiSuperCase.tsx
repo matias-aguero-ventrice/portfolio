@@ -136,7 +136,7 @@ export function MiSuperCase() {
             {c.screens.map((s) => (
               <figure
                 key={s.src}
-                className="overflow-hidden rounded-xl border"
+                className="scroll-shot overflow-hidden rounded-xl border"
                 style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <div className="relative aspect-[16/10] w-full">

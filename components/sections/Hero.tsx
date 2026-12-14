@@ -52,7 +52,7 @@ export function Hero() {
 
       {/* Glow decorativo de fondo */}
       <div
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="scroll-drift pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{
           width: "min(600px, 80vw)",
           height: "min(600px, 80vw)",
@@ -61,7 +61,7 @@ export function Hero() {
       />
 
       <motion.div
-        className="relative mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-[minmax(200px,380px)_1fr] md:gap-16"
+        className="scroll-hero-out relative mx-auto grid w-full max-w-6xl items-center gap-8 md:grid-cols-[minmax(200px,380px)_1fr] md:gap-16"
         initial="hidden"
         animate="visible"
         variants={stagger}
