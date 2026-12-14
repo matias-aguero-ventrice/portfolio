@@ -10,9 +10,10 @@ import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
-import { ScrollProgress } from "@/components/ScrollProgress";
+import { Defer } from "@/components/Defer";
 
 /* Lazy load de componentes no-criticos (code splitting) */
+const ScrollProgress = dynamic(() => import("@/components/ScrollProgress").then((m) => m.ScrollProgress));
 const CursorGlow = dynamic(() => import("@/components/CursorGlow").then((m) => m.CursorGlow));
 const CommandPalette = dynamic(() => import("@/components/CommandPalette").then((m) => m.CommandPalette));
 const ScrollToTop = dynamic(() => import("@/components/ScrollToTop").then((m) => m.ScrollToTop));
@@ -26,13 +27,15 @@ const PageLoader = dynamic(() => import("@/components/PageLoader").then((m) => m
 export default function Home() {
   return (
     <PageLoader>
-      <ScrollProgress />
-      <CursorGlow />
-      <CommandPalette />
-      <ScrollToTop />
-      <EasterEggs />
-      <PresentationMode />
-      <ChatBot />
+      <Defer>
+        <ScrollProgress />
+        <CursorGlow />
+        <CommandPalette />
+        <ScrollToTop />
+        <EasterEggs />
+        <PresentationMode />
+        <ChatBot />
+      </Defer>
       <Navbar />
       <main>
         <Hero />
