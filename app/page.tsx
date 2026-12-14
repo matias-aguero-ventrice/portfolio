@@ -22,6 +22,7 @@ const EasterEggs = dynamic(() => import("@/components/EasterEggs").then((m) => m
 const PresentationMode = dynamic(() => import("@/components/PresentationMode").then((m) => m.PresentationMode));
 const ChatBot = dynamic(() => import("@/components/ChatBot").then((m) => m.ChatBot));
 const GitHubStats = dynamic(() => import("@/components/sections/GitHubStats").then((m) => m.GitHubStats));
+const DecisionRoom = dynamic(() => import("@/components/sections/DecisionRoom").then((m) => m.DecisionRoom));
 const PageLoader = dynamic(() => import("@/components/PageLoader").then((m) => m.PageLoader));
 
 export default function Home() {
@@ -45,6 +46,8 @@ export default function Home() {
         <LazyProductLayers />
         <SectionDivider />
         <Projects />
+        <SectionDivider />
+        <DecisionRoom />
         <SectionDivider />
         <Stack />
         <SectionDivider />
