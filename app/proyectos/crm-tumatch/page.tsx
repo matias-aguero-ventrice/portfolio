@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "CRM TuMatch / Orkezto — Caso de estudio | Matías Agüero Ventrice",
   description:
     "Caso de estudio del CRM inmobiliario TuMatch / Orkezto: una base de código para dos marcas y muchas oficinas, seguridad por fila, migración desde Google Sheets y embudo por propiedad.",
-  alternates: { canonical: "https://matiasaguero.dev/proyectos/crm-tumatch" },
+  alternates: { canonical: "https://www.matiasaguero.dev/proyectos/crm-tumatch" },
 };
 
 export default function CrmCasePage() {

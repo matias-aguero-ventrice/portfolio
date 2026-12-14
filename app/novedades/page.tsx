@@ -4,7 +4,7 @@ import { Changelog } from "@/components/Changelog";
 export const metadata: Metadata = {
   title: "Novedades | Matías Agüero Ventrice",
   description: "Registro de cambios y calidad medida (Lighthouse) de este sitio, con fechas.",
-  alternates: { canonical: "https://matiasaguero.dev/novedades" },
+  alternates: { canonical: "https://www.matiasaguero.dev/novedades" },
 };
 
 export default function NovedadesPage() {
