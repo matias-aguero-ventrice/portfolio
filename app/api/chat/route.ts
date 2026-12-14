@@ -26,7 +26,7 @@ EXPERIENCIA:
 1. Grupo Propital - Head of Product & Operations (Julio 2024 - Presente, remoto desde Argentina para Chile)
    - Lidera producto y operaciones para todo el ecosistema de Grupo Propital: TuMatch/Orkezto (CRM inmobiliario), Numinap (planificación patrimonial), Propirent (gestión de propiedades) y Orvyt (plataforma inmobiliaria multi-tenant)
    - Diseñó e implementó desde cero el CRM que opera TuMatch/Orkezto, en producción hace más de dos años
-   - El CRM gestiona +7.600 leads, +3.600 propiedades, +150 corredores activos, integrando 6 plataformas externas vía APIs REST
+   - El CRM integra plataformas externas vía APIs REST (portales inmobiliarios, MercadoPago)
    - Diseñó e impulsó las integraciones cross-producto que conectan Numinap con TuMatch/Orkezto y con Propirent (el flujo de caja de las propiedades se refleja en el patrimonio del inversionista), y el modelo white-label multi-marca de TuMatch/Orkezto
    - En Orvyt (plataforma inmobiliaria multi-tenant) es el único desarrollador full-stack: diseñó la arquitectura completa desde cero (multi-tenant, RLS, autenticación), integró pagos (MercadoPago, Stripe) y mensajería (Twilio), sumó un módulo de postventa y es responsable único de la seguridad y las migraciones en producción
    - En Propirent (gestión de propiedades) es contribuidor principal y diseñó la integración con Numinap
