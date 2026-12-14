@@ -2,9 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-/* Monta a los hijos cuando el navegador esta ocioso (o al primer gesto del usuario, o tras 7 s como maximo).
+/* Monta a los hijos cuando el navegador esta ocioso (o al primer gesto del usuario, o tras 6 s como maximo).
    Mantiene fuera del camino critico lo que no hace falta para el primer render. */
-export function Defer({ children, timeout = 7000 }: { children: ReactNode; timeout?: number }) {
+export function Defer({ children, delay = 6000 }: { children: ReactNode; delay?: number }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -17,15 +17,18 @@ export function Defer({ children, timeout = 7000 }: { children: ReactNode; timeo
     const events = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
     events.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
 
-    const hasRic = typeof window.requestIdleCallback === "function";
-    const id = hasRic ? window.requestIdleCallback(go, { timeout }) : window.setTimeout(go, 1200);
+    /* Espera real (setTimeout) y recien despues usa el momento ocioso del navegador.
+       requestIdleCallback solo no sirve: se dispara apenas hay un hueco, mucho antes. */
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(go);
+      else go();
+    }, delay);
 
     return () => {
       events.forEach((e) => window.removeEventListener(e, go));
-      if (hasRic) window.cancelIdleCallback(id);
-      else window.clearTimeout(id);
+      window.clearTimeout(timer);
     };
-  }, [timeout]);
+  }, [delay]);
 
   return ready ? <>{children}</> : null;
 }
