@@ -17,7 +17,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.web3forms.com https://api.github.com",
+      "connect-src 'self' https://api.web3forms.com",
       "object-src 'self'",
       "frame-src 'self' https://docs.google.com https://app.cal.com",
       "frame-ancestors 'self'",

@@ -3,19 +3,21 @@
 import { Calendar } from "lucide-react";
 import { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
+import { useTheme } from "next-themes";
 
 const CAL_USER = "matias-valentin-aguero-ventrice-9qhrev";
 
 export function CalendlyButton() {
+  const { resolvedTheme } = useTheme();
   useEffect(() => {
     (async () => {
       const cal = await getCalApi();
       cal("ui", {
-        theme: "dark",
+        theme: resolvedTheme === "dark" ? "dark" : "light",
         hideEventTypeDetails: false,
       });
     })();
-  }, []);
+  }, [resolvedTheme]);
 
   return (
     <button
