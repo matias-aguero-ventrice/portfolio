@@ -1,4 +1,5 @@
 import { GraduationCap, BookOpen } from "lucide-react";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { Bilingual } from "@/components/Bilingual";
 
 const iconByIndex = [GraduationCap, BookOpen];
@@ -22,15 +23,13 @@ export function Education() {
               {t.education.title}
             </h2>
 
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {t.education.entries.map((edu, i) => {
                 const Icon = iconByIndex[i] || BookOpen;
                 return (
-                  <article
-                    key={i}
-                    className="reveal border-glow-hover rounded-xl border p-5 sm:p-6"
-                    style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
-                  >
+                  <div key={i} className="reveal">
+                  <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+                  <article className="relative h-full">
                     <div className="flex items-start gap-4">
                       <div className="rounded-lg p-2.5" style={{ backgroundColor: "var(--background)" }}>
                         <Icon className="h-5 w-5" style={{ color: "var(--accent)" }} />
@@ -57,6 +56,8 @@ export function Education() {
                       </div>
                     </div>
                   </article>
+                  </SpotlightCard>
+                  </div>
                 );
               })}
             </div>
