@@ -18,7 +18,7 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     contextTitle: "El problema",
     context: [
       "Una inmobiliaria o una desarrolladora maneja proyectos, stock, leads y reservas en planillas y herramientas sueltas. Vender a través de una red de brokers, sumar proveedores o cerrar contratos pasa en otros lugares, y cada uno guarda su propia versión de los datos.",
-      "Orvyt los junta en un solo producto: CRM de leads con puntaje configurable, proyectos con stock y reservas que vencen solas, un cotizador público para el cliente final, una red de brokers con comisiones, contratos con firma electrónica, postventa, facturación del propio servicio y un asistente de WhatsApp con IA. Diseñé la arquitectura desde cero. La regla que ordena todo lo demás: la base de datos, y no solo la aplicación, decide quién ve qué.",
+      "Orvyt los junta en un solo producto: CRM de leads con puntaje configurable, proyectos con stock y reservas que vencen solas, un cotizador público para el cliente final, una red de brokers con comisiones, contratos con firma electrónica, postventa, facturación del propio servicio y un asistente de WhatsApp con IA. Diseñé la arquitectura. La regla que ordena todo lo demás: la base de datos, y no solo la aplicación, decide quién ve qué.",
     ],
     decisionsTitle: "Seis decisiones que definen el sistema",
     problemLabel: "Problema",
@@ -143,7 +143,7 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     contextTitle: "The problem",
     context: [
       "A real-estate agency or developer manages projects, stock, leads and reservations in spreadsheets and scattered tools. Selling through a network of brokers, adding providers or closing contracts happens elsewhere, and each place keeps its own version of the data.",
-      "Orvyt brings them together in one product: a lead CRM with configurable scoring, projects with stock and reservations that expire on their own, a public quoting page for the end customer, a broker network with commissions, contracts with electronic signature, after-sales, billing for the service itself and a WhatsApp assistant with AI. I designed the architecture from scratch. One rule orders everything else: the database, not only the application, decides who sees what.",
+      "Orvyt brings them together in one product: a lead CRM with configurable scoring, projects with stock and reservations that expire on their own, a public quoting page for the end customer, a broker network with commissions, contracts with electronic signature, after-sales, billing for the service itself and a WhatsApp assistant with AI. I designed the architecture. One rule orders everything else: the database, not only the application, decides who sees what.",
     ],
     decisionsTitle: "Six decisions that define the system",
     problemLabel: "Problem",
