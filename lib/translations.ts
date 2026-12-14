@@ -73,6 +73,11 @@ const es = {
       subtitle: "Plataforma inmobiliaria multi-tenant para Latinoam\u00e9rica",
       description: "Dise\u00f1\u00e9 la arquitectura completa desde cero: multi-tenant, RLS, autenticaci\u00f3n, integraciones de pago (MercadoPago, Stripe) y mensajer\u00eda (Twilio WhatsApp/SMS). Sum\u00e9 un m\u00f3dulo de postventa (tickets, entregas, garant\u00edas) y dark mode completo para el CRM. Soy responsable \u00fanico de la seguridad y de las migraciones en producci\u00f3n.",
     },
+    propital: {
+      role: "Contribuyente al repositorio",
+      subtitle: "El monorepo de un grupo PropTech, donde personas y agentes de IA trabajan con las mismas reglas",
+      description: "Un solo repositorio con decenas de APIs, varias aplicaciones web y m\u00f3vil, bases de datos versionadas y una base de conocimiento. El caso explica c\u00f3mo entra cada cambio con revisi\u00f3n independiente, qu\u00e9 controles frenan a un agente de IA ante lo irreversible y qui\u00e9n puede cambiar la base de datos.",
+    },
     made3d: {
       role: "Fundador y operador t\u00e9cnico",
       subtitle: "Manufactura aditiva e impresi\u00f3n 3D",
@@ -305,6 +310,11 @@ const en: Translations = {
       role: "Sole full-stack developer \u00b7 architecture from scratch",
       subtitle: "Multi-tenant real-estate platform for Latin America",
       description: "I designed the full architecture from scratch: multi-tenant, RLS, authentication, payment integrations (MercadoPago, Stripe) and messaging (Twilio WhatsApp/SMS). I added an after-sales module (tickets, deliveries, warranties) and a full dark mode for the CRM. I am the sole owner of security and production migrations.",
+    },
+    propital: {
+      role: "Repository contributor",
+      subtitle: "The monorepo of a PropTech group, where people and AI agents work under the same rules",
+      description: "A single repository with dozens of APIs, several web and mobile applications, versioned databases and a knowledge base. The case explains how every change enters with independent review, which controls stop an AI agent before anything irreversible and who can change the database.",
     },
     made3d: {
       role: "Founder and technical operator",

@@ -106,6 +106,7 @@ export function Projects() {
       role: t.projects.numinapIntegration.role,
       badge: { text: t.projects.badges.production, color: "green" },
       tags: ["Next.js", "Supabase", "APIs REST", "Product Strategy"],
+      caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/numinap" },
       footer: t.projects.confidential,
     },
     {
@@ -115,6 +116,17 @@ export function Projects() {
       role: t.projects.orvyt.role,
       badge: { text: t.projects.badges.production, color: "green" },
       tags: ["Next.js", "TypeScript", "Supabase", "Stripe", "MercadoPago"],
+      caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/orvyt" },
+      footer: t.projects.confidential,
+    },
+    {
+      title: "Propital Codebase",
+      subtitle: t.projects.propital.subtitle,
+      description: t.projects.propital.description,
+      role: t.projects.propital.role,
+      badge: { text: t.projects.badges.production, color: "green" },
+      tags: ["Python", "TypeScript", "Supabase", "AWS", "Claude Code"],
+      caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/propital" },
       footer: t.projects.confidential,
     },
     {
@@ -152,7 +164,7 @@ export function Projects() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {projects.map((project, i) => (
-            <TiltCard key={project.title} disabled={!!project.featured} className={`h-full ${project.featured ? "sm:col-span-2 lg:col-span-6" : project.metrics ? "lg:col-span-2 lg:row-span-2" : i <= 3 ? "lg:col-span-4" : "lg:col-span-3"}`}>
+            <TiltCard key={project.title} disabled={!!project.featured} className={`h-full ${project.featured ? "sm:col-span-2 lg:col-span-6" : project.metrics ? "lg:col-span-2 lg:row-span-2" : i <= 3 ? "lg:col-span-4" : "lg:col-span-2"}`}>
             <SpotlightCard className="h-full">
             <motion.article
               className="border-glow-hover group relative flex h-full flex-col overflow-hidden rounded-xl border p-5 sm:p-6"
