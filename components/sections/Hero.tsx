@@ -27,7 +27,7 @@ const fadeUp = {
   },
 };
 
-/* La foto es el LCP: se desliza pero no parte invisible (opacity 0 retrasaba su render) */
+/* Bloques con LCP (foto y nombre): se deslizan pero no parten invisibles (opacity 0 retrasaba su render) */
 const slideUp = {
   hidden: { y: 20 },
   visible: {
@@ -105,7 +105,7 @@ export function Hero() {
         </motion.div>
 
         {/* Bloque principal: nombre, titular y CTAs (4/6) */}
-        <motion.div className="md:col-span-4" variants={fadeUp}>
+        <motion.div className="md:col-span-4" variants={slideUp}>
           <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
             <div className="relative flex h-full flex-col items-center text-center md:items-start md:text-left">
               <h1
