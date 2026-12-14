@@ -93,7 +93,6 @@ export function Projects() {
       highlights: t.projects.crm.highlights,
       badge: { text: t.projects.badges.production, color: "green" },
       metrics: [
-        { label: t.projects.crm.metrics.production, value: locale === "es" ? "+2 años" : "+2 years" },
         { label: t.projects.crm.metrics.sales, value: "+40%" },
       ],
       tags: ["Next.js", "TypeScript", "Supabase", "Python", "APIs REST"],
