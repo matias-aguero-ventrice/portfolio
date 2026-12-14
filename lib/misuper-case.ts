@@ -14,6 +14,9 @@ export type CaseStudyContent = {
   title: string;
   tagline: string;
   illustrates?: string;
+  ownership?: string;
+  evidence?: string;
+  reviewed?: string;
   meta: { role: string; status: string; stack: string; site: string };
   metaLabels: { role: string; status: string; stack: string; site: string };
   contextTitle: string;
@@ -53,6 +56,9 @@ export const misuperCase: Record<"es" | "en", CaseStudyContent> = {
     title: "MiSUPER",
     tagline: "Un sistema de gestión para comercios de barrio que sigue vendiendo cuando se corta internet.",
     illustrates: "Diseñar para que el negocio siga funcionando cuando falla la conectividad.",
+    ownership: "Diseño y desarrollo en solitario.",
+    evidence: "Construido y en producción. Las cifras salen del repositorio (migraciones y pruebas); no publico datos de uso.",
+    reviewed: "Diciembre de 2026",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Diseño y desarrollo en solitario",
@@ -147,6 +153,9 @@ export const misuperCase: Record<"es" | "en", CaseStudyContent> = {
     title: "MiSUPER",
     tagline: "A management system for neighborhood shops that keeps selling when the internet goes down.",
     illustrates: "Designing so the business keeps running when connectivity fails.",
+    ownership: "Designed and built solo.",
+    evidence: "Built and in production. Figures come from the repository (migrations and tests); I do not publish usage data.",
+    reviewed: "December 2026",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Solo design and development",

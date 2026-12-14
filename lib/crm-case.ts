@@ -9,6 +9,9 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     title: "CRM TuMatch / Orkezto",
     tagline: "Un CRM inmobiliario de marca blanca que opera dos marcas y muchas oficinas desde una sola base de código.",
     illustrates: "Sostener varias marcas y oficinas sobre una sola base de código, sin duplicar el producto.",
+    ownership: "Lo diseñé y construí desde cero; hoy soy responsable del repositorio.",
+    evidence: "Construido y en uso. No publico cifras de uso.",
+    reviewed: "Diciembre de 2026",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Responsable del repositorio",
@@ -103,6 +106,9 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     title: "TuMatch / Orkezto CRM",
     tagline: "A white-label real-estate CRM that runs two brands and many offices from a single codebase.",
     illustrates: "Supporting several brands and offices on a single codebase, without duplicating the product.",
+    ownership: "I designed and built it from scratch; today I am responsible for the repository.",
+    evidence: "Built and in use. I do not publish usage figures.",
+    reviewed: "December 2026",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Repository owner",

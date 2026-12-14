@@ -9,6 +9,9 @@ export const numinapCase: Record<"es" | "en", CaseStudyContent> = {
     title: "Numinap",
     tagline: "Una app de decisiones financieras personales que no inventa números: ni los de tu patrimonio ni los del asesor de IA.",
     illustrates: "Cómo lograr que un producto financiero y su IA sean confiables: sin inventar datos y con límites claros.",
+    ownership: "Producto del grupo. Mi parte: producto e IA, e integraciones con TuMatch y Propirent.",
+    evidence: "Contrastado con el código del repositorio. Sin cifras de uso. No incluyo funciones que aún no están en producción.",
+    reviewed: "Diciembre de 2026",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Producto e IA, e integraciones con TuMatch y Propirent",
@@ -135,6 +138,9 @@ export const numinapCase: Record<"es" | "en", CaseStudyContent> = {
     title: "Numinap",
     tagline: "A personal-finance decision app that never makes up numbers: not for your net worth, not for the AI advisor.",
     illustrates: "How to make a financial product and its AI trustworthy: no invented data and clear limits.",
+    ownership: "A group product. My part: product and AI, and integrations with TuMatch and Propirent.",
+    evidence: "Checked against the repository code. No usage figures. I leave out features that are not yet in production.",
+    reviewed: "December 2026",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Product and AI, plus integrations with TuMatch and Propirent",
