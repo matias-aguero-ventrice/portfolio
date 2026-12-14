@@ -124,7 +124,7 @@ const es = {
         role: "Head of Product & Operations",
         period: "Julio 2024 \u2014 Presente",
         modality: "Remoto (Chile, desde Argentina)",
-        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "Python", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
+        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
         achievements: [
           "Lidero producto y operaciones para el ecosistema de Grupo Propital: TuMatch/Orkezto (CRM inmobiliario), Numinap (planificaci\u00f3n patrimonial), Propirent (gesti\u00f3n de propiedades) y Orvyt (plataforma inmobiliaria multi-tenant)",
           "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch/Orkezto",
@@ -357,7 +357,7 @@ const en: Translations = {
         role: "Head of Product & Operations",
         period: "July 2024 \u2014 Present",
         modality: "Remote (Chile, from Argentina)",
-        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "Python", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
+        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
         achievements: [
           "Lead product and operations for Grupo Propital's ecosystem: TuMatch/Orkezto (real-estate CRM), Numinap (wealth planning), Propirent (property management), and Orvyt (multi-tenant real-estate platform)",
           "Designed and built the CRM that runs TuMatch/Orkezto from scratch",

@@ -95,7 +95,7 @@ export function Projects() {
       metrics: [
         { label: t.projects.crm.metrics.sales, value: "+40%" },
       ],
-      tags: ["Next.js", "TypeScript", "Supabase", "Python", "APIs REST"],
+      tags: ["Next.js", "TypeScript", "Supabase", "APIs REST"],
       caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/crm-tumatch" },
       footer: t.projects.confidential,
     },
