@@ -2,9 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 
-/* Monta a los hijos cuando el navegador esta ocioso (o al primer gesto del usuario).
+/* Monta a los hijos cuando el navegador esta ocioso (o al primer gesto del usuario, o tras 7 s como maximo).
    Mantiene fuera del camino critico lo que no hace falta para el primer render. */
-export function Defer({ children, timeout = 2500 }: { children: ReactNode; timeout?: number }) {
+export function Defer({ children, timeout = 7000 }: { children: ReactNode; timeout?: number }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
