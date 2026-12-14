@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Globe } from "lucide-react";
 import { TextScramble } from "@/components/TextScramble";
+import { WordReveal } from "@/components/WordReveal";
 import { useI18n } from "@/lib/i18n";
 
 function LanguageBars() {
@@ -77,17 +78,12 @@ export function About() {
 
         <div className="space-y-4">
           {t.about.paragraphs.map((paragraph, i) => (
-            <motion.p
+            <WordReveal
               key={i}
+              text={paragraph}
               className="text-[15px] leading-relaxed sm:text-base"
               style={{ color: "var(--text-secondary)" }}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: i * 0.1 }}
-            >
-              {paragraph}
-            </motion.p>
+            />
           ))}
         </div>
 

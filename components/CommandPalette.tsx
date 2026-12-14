@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import { personalInfo } from "@/lib/data";
+import { smoothScrollTo } from "@/lib/scroll";
 
 type CommandItem = {
   id: string;
@@ -46,7 +47,7 @@ export function CommandPalette() {
     (href: string) => {
       close();
       if (href.startsWith("#")) {
-        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+        smoothScrollTo(href);
       } else {
         window.open(href, "_blank");
       }
@@ -246,7 +247,7 @@ export function CommandPalette() {
             </div>
 
             {/* Resultados */}
-            <div className="max-h-[300px] overflow-y-auto p-2">
+            <div data-lenis-prevent className="max-h-[300px] overflow-y-auto p-2">
               {filtered.length === 0 && (
                 <p className="px-3 py-6 text-center text-sm" style={{ color: "var(--text-secondary)" }}>
                   Sin resultados
