@@ -43,7 +43,7 @@ const stagger = {
 };
 
 export function Hero() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <section className="relative flex min-h-svh w-full items-center overflow-hidden px-4 pt-16 pb-12 sm:px-6 lg:px-8">
       {/* Grid interactivo de fondo */}
@@ -134,7 +134,7 @@ export function Hero() {
                 </MagneticButton>
                 <MagneticButton className="w-full sm:w-auto">
                   <a
-                    href="/cv.pdf"
+                    href={locale === "en" ? "/cv-en.pdf" : "/cv.pdf"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="border-glow-hover inline-flex w-full items-center justify-center gap-2 rounded-lg border px-6 py-3 text-sm font-medium transition-colors sm:w-auto"
