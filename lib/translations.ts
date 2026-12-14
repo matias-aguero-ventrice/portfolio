@@ -50,12 +50,11 @@ const es = {
     confidential: "Screenshots y demo bajo pedido por confidencialidad",
     badges: { production: "En producci\u00f3n", startup: "Emprendimiento", openSource: "Open source" },
     crm: {
-      role: "Responsable del repositorio \u00b7 m\u00e1s de 400 pull requests",
+      role: "Responsable del repositorio",
       featured: "Destacado",
       highlights: [
         "Una sola base de c\u00f3digo para dos marcas (TuMatch y Orkezto)",
         "Plataformas externas integradas por API REST; incluye la integraci\u00f3n del portal TOCTOC y la conciliaci\u00f3n de pagos con MercadoPago",
-        "M\u00e1s de 400 pull requests integrados en el repositorio",
       ],
       subtitle: "Sistema CRM corporativo multi-marca (TuMatch & Orkezto)",
       description: "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch e impulsa su marca white-label Orkezto. Centraliza la operaci\u00f3n comercial de una red de corredores en Chile e integra seis plataformas externas v\u00eda APIs REST.",
@@ -284,12 +283,11 @@ const en: Translations = {
     confidential: "Screenshots and demo available upon request due to confidentiality",
     badges: { production: "In production", startup: "Startup", openSource: "Open source" },
     crm: {
-      role: "Repository owner \u00b7 400+ pull requests",
+      role: "Repository owner",
       featured: "Featured",
       highlights: [
         "One codebase serving two brands (TuMatch and Orkezto)",
         "External platforms integrated through REST APIs; includes the TOCTOC portal integration and MercadoPago payment reconciliation",
-        "400+ pull requests merged in the repository",
       ],
       subtitle: "Multi-brand corporate CRM system (TuMatch & Orkezto)",
       description: "I designed and built from scratch the CRM that runs TuMatch and powers its white-label brand Orkezto. It centralizes the commercial operations of a broker network in Chile and integrates six external platforms via REST APIs.",
