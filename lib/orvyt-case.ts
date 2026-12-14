@@ -85,6 +85,42 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "Qué pasa cuando llega un pago",
+      "caption": "Ilustrativo: esquema simplificado, sin datos reales.",
+      "steps": [
+            {
+                  "tag": "Entrada",
+                  "title": "Mercado Pago avisa de un pago",
+                  "note": "El aviso solo trae un identificador. No se confía en lo que dice.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Verificación",
+                  "title": "Orvyt consulta el pago directamente",
+                  "note": "Se vuelve a pedir el dato a Mercado Pago.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Control",
+                  "title": "¿Este pago ya se procesó?",
+                  "note": "Misma clave de proveedor y pago: si ya está, no se hace nada.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Control",
+                  "title": "¿El monto coincide con el plan?",
+                  "note": "Si no coincide, se rechaza y queda registro.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Resultado",
+                  "title": "Se activa el plan en la base de datos",
+                  "note": "Una sola operación: o se guarda todo o nada.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "Este es un producto en operación, por eso no muestro capturas, precios, cifras de uso ni nombres de clientes. Puedo hacer una demo en vivo con datos de prueba si lo necesitás.",
     pendingTitle: "",
@@ -174,6 +210,42 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "What happens when a payment arrives",
+      "caption": "Illustrative: simplified diagram, no real data.",
+      "steps": [
+            {
+                  "tag": "Input",
+                  "title": "Mercado Pago notifies a payment",
+                  "note": "The notice only carries an identifier. Its content is not trusted.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Verification",
+                  "title": "Orvyt queries the payment directly",
+                  "note": "The data is requested again from Mercado Pago.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Check",
+                  "title": "Was this payment already processed?",
+                  "note": "Same provider and payment key: if it exists, nothing happens.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Check",
+                  "title": "Does the amount match the plan?",
+                  "note": "If not, it is rejected and logged.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Result",
+                  "title": "The plan is activated in the database",
+                  "note": "A single operation: everything is saved or nothing is.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "This is a live product, so I do not show screenshots, prices, usage figures or customer names. I can give a live demo with test data if you need one.",
     pendingTitle: "",
