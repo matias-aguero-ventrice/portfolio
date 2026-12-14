@@ -30,9 +30,7 @@ EXPERIENCIA:
    - Diseñó e impulsó las integraciones cross-producto que conectan Numinap con TuMatch/Orkezto y con Propirent (el flujo de caja de las propiedades se refleja en el patrimonio del inversionista), y el modelo white-label multi-marca de TuMatch/Orkezto
    - En Orvyt (plataforma inmobiliaria multi-tenant) es el único desarrollador full-stack: diseñó la arquitectura completa desde cero (multi-tenant, RLS, autenticación), integró pagos (MercadoPago, Stripe) y mensajería (Twilio), sumó un módulo de postventa y es responsable único de la seguridad y las migraciones en producción
    - En Propirent (gestión de propiedades) es contribuidor principal y diseñó la integración con Numinap
-   - Récord histórico de recaudación: $6.3M CLP
    - +40% en membresías nuevas (91 en 2025 frente a 65 en 2024)
-   - Ahorro operativo > $1.800.000 CLP
    - Coordinación administrativa, financiera, contable y legal
    - Revisión de arquitectura y seguridad en features críticas
    - Supervisión de alumno en práctica
