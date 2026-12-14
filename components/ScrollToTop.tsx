@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
+import { smoothScrollTo } from "@/lib/scroll";
 
 /* Botón flotante para volver arriba */
 export function ScrollToTop() {
@@ -18,7 +19,7 @@ export function ScrollToTop() {
     <AnimatePresence>
       {show && (
         <motion.button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onClick={() => smoothScrollTo(0)}
           className="fixed right-5 bottom-5 z-50 rounded-full border p-3 shadow-lg transition-colors hover:border-[var(--accent)]"
           style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
           initial={{ opacity: 0, scale: 0.8 }}

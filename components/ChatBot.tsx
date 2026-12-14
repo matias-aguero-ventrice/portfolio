@@ -115,7 +115,7 @@ export function ChatBot() {
             </div>
 
             {/* Mensajes */}
-            <div className="flex-1 overflow-y-auto p-3" style={{ backgroundColor: "var(--background)" }}>
+            <div data-lenis-prevent className="flex-1 overflow-y-auto p-3" style={{ backgroundColor: "var(--background)" }}>
               {messages.map((msg, i) => (
                 <div
                   key={i}

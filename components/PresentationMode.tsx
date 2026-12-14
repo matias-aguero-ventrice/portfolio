@@ -3,6 +3,7 @@
 import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Square } from "lucide-react";
+import { smoothScrollTo } from "@/lib/scroll";
 
 const sections = [
   "#sobre-mi",
@@ -23,12 +24,12 @@ export function PresentationMode() {
     if (index >= sections.length) {
       setRunning(false);
       indexRef.current = 0;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      smoothScrollTo(0);
       return;
     }
     const el = document.querySelector(sections[index]);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+      smoothScrollTo(el);
       indexRef.current = index + 1;
       timeoutRef.current = setTimeout(() => scrollToSection(index + 1), 3500);
     }
@@ -36,7 +37,7 @@ export function PresentationMode() {
 
   const start = () => {
     setRunning(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0);
     timeoutRef.current = setTimeout(() => scrollToSection(0), 1500);
   };
 
