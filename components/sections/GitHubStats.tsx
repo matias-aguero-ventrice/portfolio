@@ -30,8 +30,6 @@ type GitHubData = {
   totalCommits: number;
 };
 
-const GITHUB_USER = "matias-aguero-ventrice";
-
 const langColors: Record<string, string> = {
   TypeScript: "#3178C6",
   JavaScript: "#F1E05A",
@@ -57,47 +55,14 @@ export function GitHubStats() {
   const { t, locale } = useI18n();
 
   useEffect(() => {
-    async function fetchGitHub() {
-      try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${GITHUB_USER}`),
-          fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`),
-        ]);
-        if (!userRes.ok || !reposRes.ok) throw new Error("API error");
-
-        const user: GitHubUser = await userRes.json();
-        const repos: Repo[] = await reposRes.json();
-
-        const languages: Record<string, number> = {};
-        repos.forEach((repo) => {
-          if (repo.language) languages[repo.language] = (languages[repo.language] || 0) + 1;
-        });
-
-        /* Contar commits totales del usuario via Search API */
-        let totalCommits = 0;
-        try {
-          const commitsRes = await fetch(`https://api.github.com/search/commits?q=author:${GITHUB_USER}`, {
-            headers: { Accept: "application/vnd.github.cloak-preview+json" },
-          });
-          if (commitsRes.ok) {
-            const commitsData = await commitsRes.json();
-            totalCommits = commitsData.total_count || 0;
-          }
-        } catch { /* silenciar */ }
-
-        const sorted = [...repos]
-          .filter((r) => !r.name.startsWith(".") && r.description)
-          .sort((a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime())
-          .slice(0, 6);
-
-        setData({ user, repos: sorted, languages, totalCommits });
-      } catch {
-        /* La sección no se muestra si falla */
-      } finally {
-        setLoading(false);
-      }
-    }
-    fetchGitHub();
+    /* Los datos vienen de nuestro propio endpoint (cacheado 1 h), no de api.github.com */
+    fetch("/api/github")
+      .then((res) => (res.ok ? (res.json() as Promise<GitHubData>) : Promise.reject(new Error("API error"))))
+      .then(setData)
+      .catch(() => {
+        /* La seccion no se muestra si falla */
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   if (loading || !data) return null;
