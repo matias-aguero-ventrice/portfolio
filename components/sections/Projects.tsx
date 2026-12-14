@@ -98,7 +98,6 @@ export function Projects() {
         { label: t.projects.crm.metrics.production, value: locale === "es" ? "+2 años" : "+2 years" },
         { label: t.projects.crm.metrics.apis, value: "6" },
         { label: t.projects.crm.metrics.sales, value: "+40%" },
-        { label: t.projects.crm.metrics.record, value: "$6.3M" },
       ],
       tags: ["Next.js", "TypeScript", "Supabase", "Python", "APIs REST"],
       caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/crm-tumatch" },
