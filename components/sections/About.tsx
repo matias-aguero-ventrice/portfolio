@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { Globe } from "lucide-react";
 import { TextScramble } from "@/components/TextScramble";
 import { WordReveal } from "@/components/WordReveal";
+import { SpotlightCard } from "@/components/SpotlightCard";
 import { useI18n } from "@/lib/i18n";
 
 function LanguageBars() {
@@ -20,7 +21,7 @@ function LanguageBars() {
   return (
     <motion.div
       ref={ref}
-      className="mt-8 rounded-xl border p-5"
+      className="h-full rounded-2xl border p-5 sm:p-6"
       style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
       initial={{ opacity: 0, y: 15 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -56,12 +57,17 @@ function LanguageBars() {
   );
 }
 
+/* Bento: parrafo 1 destaca (4/6) junto a idiomas (2/6); luego 2 (2/6) y 3 (4/6); cierra el 4 (6/6). */
 export function About() {
   const { t } = useI18n();
+  const p = t.about.paragraphs;
+  /* orden visual: p1, idiomas, p2, p3, p4 */
+  const order = [0, -1, 1, 2, 3];
+  const spans = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4", "lg:col-span-6"];
 
   return (
     <section id="sobre-mi" className="section-alt w-full px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-      <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -69,25 +75,37 @@ export function About() {
           transition={{ duration: 0.5 }}
         >
           <h2
-            className="mb-8 border-l-[3px] pl-4 text-2xl font-bold tracking-tight sm:text-3xl"
+            className="mb-10 border-l-[3px] pl-4 text-2xl font-bold tracking-tight sm:text-3xl"
             style={{ borderColor: "var(--accent)", color: "var(--text-primary)" }}
           >
             <TextScramble text={t.about.title} />
           </h2>
         </motion.div>
 
-        <div className="space-y-4">
-          {t.about.paragraphs.map((paragraph, i) => (
-            <WordReveal
-              key={i}
-              text={paragraph}
-              className="text-[15px] leading-relaxed sm:text-base"
-              style={{ color: "var(--text-secondary)" }}
-            />
-          ))}
+        <div className="grid gap-4 lg:grid-cols-6">
+          {order.map((idx, pos) =>
+            idx === -1 ? (
+              <div key="lang" className={spans[pos]}>
+                <LanguageBars />
+              </div>
+            ) : (
+              <div key={idx} className={spans[pos]}>
+                <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:p-6">
+                  <div className="relative">
+                    <span className="mb-3 block font-mono text-xs tabular-nums" style={{ color: "var(--accent)" }}>
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <WordReveal
+                      text={p[idx]}
+                      className="text-[15px] leading-relaxed sm:text-base"
+                      style={{ color: "var(--text-secondary)" }}
+                    />
+                  </div>
+                </SpotlightCard>
+              </div>
+            )
+          )}
         </div>
-
-        <LanguageBars />
       </div>
     </section>
   );
