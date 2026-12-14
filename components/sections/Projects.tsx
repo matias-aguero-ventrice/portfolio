@@ -115,7 +115,7 @@ export function Projects() {
       description: t.projects.orvyt.description,
       role: t.projects.orvyt.role,
       badge: { text: t.projects.badges.production, color: "green" },
-      tags: ["Next.js", "TypeScript", "Supabase", "Stripe", "MercadoPago"],
+      tags: ["Next.js", "TypeScript", "Supabase", "MercadoPago"],
       caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/orvyt" },
       footer: t.projects.confidential,
     },

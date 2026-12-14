@@ -24,7 +24,7 @@ const es = {
     paragraphs: [
       "Empec\u00e9 como developer construyendo sistemas reales apalancado en herramientas de IA \u2014 hoy lidero producto y operaciones para todo Grupo Propital, combinando estrategia, arquitectura y ejecuci\u00f3n t\u00e9cnica. Mi formaci\u00f3n de base es T\u00e9cnico Electr\u00f3nico, con estudios parciales en Tecnicatura Universitaria en Programaci\u00f3n en la UNSJ.",
       "Como Head of Product & Operations coordino TuMatch/Orkezto (el CRM inmobiliario que dise\u00f1\u00e9 e implement\u00e9 desde cero) y Numinap, la app de planificaci\u00f3n patrimonial del grupo. Dise\u00f1\u00e9 e impuls\u00e9 la integraci\u00f3n cross-producto entre ambas plataformas, adem\u00e1s del modelo white-label multi-marca que sostiene TuMatch y Orkezto sobre la misma base de c\u00f3digo.",
-      "En Orvyt (plataforma inmobiliaria multi-tenant para Latinoam\u00e9rica) soy el \u00fanico desarrollador full-stack: dise\u00f1\u00e9 la arquitectura completa desde cero (multi-tenant, RLS, autenticaci\u00f3n, pagos con MercadoPago y Stripe, mensajer\u00eda con Twilio y un m\u00f3dulo de postventa) y soy responsable \u00fanico de la seguridad y de las migraciones en producci\u00f3n. Tambi\u00e9n soy contribuidor principal de Propirent (gesti\u00f3n de propiedades para inversionistas inmobiliarios) y dise\u00f1\u00e9 la integraci\u00f3n que lo conecta con Numinap: el flujo de caja de las propiedades administradas se refleja autom\u00e1ticamente en el patrimonio del inversionista.",
+      "En Orvyt (plataforma inmobiliaria multi-tenant para Latinoam\u00e9rica) soy desarrollador full-stack: dise\u00f1\u00e9 la arquitectura completa desde cero (multi-tenant, RLS, autenticaci\u00f3n, pagos con MercadoPago, mensajer\u00eda con Twilio y un m\u00f3dulo de postventa). Tambi\u00e9n soy contribuidor principal de Propirent (gesti\u00f3n de propiedades para inversionistas inmobiliarios) y dise\u00f1\u00e9 la integraci\u00f3n que lo conecta con Numinap: el flujo de caja de las propiedades administradas se refleja autom\u00e1ticamente en el patrimonio del inversionista.",
       "En paralelo dirijo Made In 3D, mi emprendimiento personal de manufactura aditiva, donde combino dise\u00f1o, producci\u00f3n y atenci\u00f3n directa al cliente.",
     ],
     languages: "Idiomas",
@@ -40,7 +40,7 @@ const es = {
       { name: "Interfaz", detail: "Estructura, jerarqu\u00eda y respuesta visual: la parte que el usuario toca.", tags: ["Next.js", "React", "TypeScript", "Tailwind", "Accesibilidad"] },
       { name: "L\u00f3gica", detail: "Reglas de negocio, permisos y flujos: qu\u00e9 puede hacer cada rol y c\u00f3mo se calcula cada cosa.", tags: ["Roles y permisos", "Reglas de negocio", "Pruebas autom\u00e1ticas"] },
       { name: "Datos", detail: "Multi-tenant con seguridad por fila: cada negocio ve solo lo suyo.", tags: ["Supabase", "PostgreSQL", "RLS", "Migraciones"] },
-      { name: "Integraciones", detail: "Pagos, mensajer\u00eda y facturaci\u00f3n electr\u00f3nica conectados al producto.", tags: ["MercadoPago", "Stripe", "Twilio", "ARCA", "APIs REST"] },
+      { name: "Integraciones", detail: "Pagos, mensajer\u00eda y facturaci\u00f3n electr\u00f3nica conectados al producto.", tags: ["MercadoPago", "Twilio", "ARCA", "APIs REST"] },
     ],
   },
   projects: {
@@ -69,9 +69,9 @@ const es = {
       description: "Dise\u00f1\u00e9 e impuls\u00e9 las integraciones que conectan Numinap (planificaci\u00f3n patrimonial) con el resto del ecosistema: un corredor de TuMatch/Orkezto comparte su link de referido con clientes, y Propirent emite autom\u00e1ticamente el flujo de caja de las propiedades administradas hacia el patrimonio del inversionista en Numinap.",
     },
     orvyt: {
-      role: "Desarrollador \u00fanico full-stack \u00b7 arquitectura desde cero",
+      role: "Desarrollador full-stack \u00b7 dise\u00f1o de la arquitectura",
       subtitle: "Plataforma inmobiliaria multi-tenant para Latinoam\u00e9rica",
-      description: "Dise\u00f1\u00e9 la arquitectura completa desde cero: multi-tenant, RLS, autenticaci\u00f3n, integraciones de pago (MercadoPago, Stripe) y mensajer\u00eda (Twilio WhatsApp/SMS). Sum\u00e9 un m\u00f3dulo de postventa (tickets, entregas, garant\u00edas) y dark mode completo para el CRM. Soy responsable \u00fanico de la seguridad y de las migraciones en producci\u00f3n.",
+      description: "Dise\u00f1\u00e9 la arquitectura completa desde cero: multi-tenant, RLS, autenticaci\u00f3n, integraci\u00f3n de pagos (MercadoPago) y mensajer\u00eda (Twilio WhatsApp/SMS). Sum\u00e9 un m\u00f3dulo de postventa (tickets, entregas, garant\u00edas) y dark mode completo para el CRM.",
     },
     propital: {
       role: "Contribuyente al repositorio",
@@ -129,7 +129,7 @@ const es = {
         role: "Head of Product & Operations",
         period: "Julio 2024 \u2014 Presente",
         modality: "Remoto (Chile, desde Argentina)",
-        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
+        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Mercado Pago", "Twilio"],
         achievements: [
           "Lidero producto y operaciones para el ecosistema de Grupo Propital: TuMatch/Orkezto (CRM inmobiliario), Numinap (planificaci\u00f3n patrimonial), Propirent (gesti\u00f3n de propiedades) y Orvyt (plataforma inmobiliaria multi-tenant)",
           "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch/Orkezto",
@@ -262,7 +262,7 @@ const en: Translations = {
     paragraphs: [
       "I started out as a developer building real systems leveraging AI tools — today I lead product and operations for all of Grupo Propital, combining strategy, architecture, and hands-on execution. My background is in Electronic Engineering, with partial studies in a Programming degree at UNSJ.",
       "As Head of Product & Operations I coordinate TuMatch/Orkezto (the real-estate CRM I designed and built from scratch) and Numinap, the group's wealth-planning app. I designed and drove the cross-product integration between both platforms, on top of the multi-brand white-label model that runs TuMatch and Orkezto off the same codebase.",
-      "At Orvyt (a multi-tenant real-estate platform for Latin America) I am the sole full-stack developer: I designed the full architecture from scratch (multi-tenant, RLS, authentication, payments with MercadoPago and Stripe, messaging with Twilio and an after-sales module) and I am the sole owner of security and production migrations. I am also the lead contributor on Propirent (property management for real-estate investors) and designed the integration connecting it to Numinap: the cash flow of managed properties automatically reflects in the investor's net worth.",
+      "At Orvyt (a multi-tenant real-estate platform for Latin America) I am a full-stack developer: I designed the full architecture from scratch (multi-tenant, RLS, authentication, payments with MercadoPago, messaging with Twilio and an after-sales module). I am also the lead contributor on Propirent (property management for real-estate investors) and designed the integration connecting it to Numinap: the cash flow of managed properties automatically reflects in the investor's net worth.",
       "In parallel, I run Made In 3D, my personal additive manufacturing venture, where I combine design, production, and direct customer service.",
     ],
     languages: "Languages",
@@ -278,7 +278,7 @@ const en: Translations = {
       { name: "Interface", detail: "Structure, hierarchy and visual feedback: the part the user touches.", tags: ["Next.js", "React", "TypeScript", "Tailwind", "Accessibility"] },
       { name: "Logic", detail: "Business rules, permissions and flows: what each role can do and how everything is calculated.", tags: ["Roles & permissions", "Business rules", "Automated tests"] },
       { name: "Data", detail: "Multi-tenant with row-level security: each business only sees its own.", tags: ["Supabase", "PostgreSQL", "RLS", "Migrations"] },
-      { name: "Integrations", detail: "Payments, messaging and electronic invoicing connected to the product.", tags: ["MercadoPago", "Stripe", "Twilio", "ARCA", "REST APIs"] },
+      { name: "Integrations", detail: "Payments, messaging and electronic invoicing connected to the product.", tags: ["MercadoPago", "Twilio", "ARCA", "REST APIs"] },
     ],
   },
   projects: {
@@ -307,9 +307,9 @@ const en: Translations = {
       description: "I designed and drove the integrations connecting Numinap (wealth planning) to the rest of the ecosystem: a TuMatch/Orkezto broker shares their referral link with clients, and Propirent automatically emits the cash flow of managed properties into the investor's net worth in Numinap.",
     },
     orvyt: {
-      role: "Sole full-stack developer \u00b7 architecture from scratch",
+      role: "Full-stack developer \u00b7 architecture design",
       subtitle: "Multi-tenant real-estate platform for Latin America",
-      description: "I designed the full architecture from scratch: multi-tenant, RLS, authentication, payment integrations (MercadoPago, Stripe) and messaging (Twilio WhatsApp/SMS). I added an after-sales module (tickets, deliveries, warranties) and a full dark mode for the CRM. I am the sole owner of security and production migrations.",
+      description: "I designed the full architecture from scratch: multi-tenant, RLS, authentication, payment integration (MercadoPago) and messaging (Twilio WhatsApp/SMS). I added an after-sales module (tickets, deliveries, warranties) and a full dark mode for the CRM.",
     },
     propital: {
       role: "Repository contributor",
@@ -367,7 +367,7 @@ const en: Translations = {
         role: "Head of Product & Operations",
         period: "July 2024 \u2014 Present",
         modality: "Remote (Chile, from Argentina)",
-        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Stripe", "Mercado Pago", "Twilio"],
+        tags: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "APIs REST", "Mercado Pago", "Twilio"],
         achievements: [
           "Lead product and operations for Grupo Propital's ecosystem: TuMatch/Orkezto (real-estate CRM), Numinap (wealth planning), Propirent (property management), and Orvyt (multi-tenant real-estate platform)",
           "Designed and built the CRM that runs TuMatch/Orkezto from scratch",
