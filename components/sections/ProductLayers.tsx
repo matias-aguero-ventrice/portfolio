@@ -69,7 +69,7 @@ export function ProductLayers() {
             <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.14em]" style={{ color: "var(--text-secondary)" }}>
               {t.layers.kicker}
             </p>
-            <div role="tablist" aria-label={t.layers.kicker} className="relative">
+            <div className="relative">
               <span className="absolute top-4 bottom-4 left-[19px] w-px" style={{ backgroundColor: "var(--border)" }} aria-hidden="true" />
               <motion.span
                 className="absolute top-4 left-[19px] w-px origin-top"
@@ -78,7 +78,7 @@ export function ProductLayers() {
                 transition={{ duration: 0.5, ease: "easeOut" }}
                 aria-hidden="true"
               />
-              <ul className="space-y-2">
+              <ul aria-label={t.layers.kicker} className="space-y-2">
                 {layers.map((layer, i) => {
                   const done = i < active;
                   const isActive = i === active;
@@ -87,8 +87,7 @@ export function ProductLayers() {
                     <li key={layer.name}>
                       <button
                         type="button"
-                        role="tab"
-                        aria-selected={isActive}
+                        aria-current={isActive ? "step" : undefined}
                         onClick={() => go(i)}
                         className="relative flex w-full items-center gap-4 rounded-xl p-1.5 pr-3 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_6%,transparent)]"
                         style={{ backgroundColor: isActive ? "color-mix(in srgb, var(--accent) 9%, transparent)" : undefined }}
