@@ -31,7 +31,7 @@ EXPERIENCIA:
    - En Orvyt (plataforma inmobiliaria multi-tenant) es el único desarrollador full-stack: diseñó la arquitectura completa desde cero (multi-tenant, RLS, autenticación), integró pagos (MercadoPago, Stripe) y mensajería (Twilio), sumó un módulo de postventa y es responsable único de la seguridad y las migraciones en producción
    - En Propirent (gestión de propiedades) es contribuidor principal y diseñó la integración con Numinap
    - Récord histórico de recaudación: $6.3M CLP
-   - +40% en ventas de membresías
+   - +40% en membresías nuevas (91 en 2025 frente a 65 en 2024)
    - Ahorro operativo > $1.800.000 CLP
    - Coordinación administrativa, financiera, contable y legal
    - Revisión de arquitectura y seguridad en features críticas

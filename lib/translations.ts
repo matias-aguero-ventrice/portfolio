@@ -61,7 +61,7 @@ const es = {
       description: "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch e impulsa su marca white-label Orkezto. Centraliza la operaci\u00f3n comercial de una red de corredores en Chile e integra seis plataformas externas v\u00eda APIs REST.",
       metrics: {
         leads: "leads", properties: "propiedades", production: "en producci\u00f3n",
-        apis: "APIs integradas", sales: "ventas membres\u00edas", record: "CLP r\u00e9cord de recaudaci\u00f3n",
+        apis: "APIs integradas", sales: "membres\u00edas nuevas, 2025 vs 2024", record: "CLP r\u00e9cord de recaudaci\u00f3n",
       },
     },
     numinapIntegration: {
@@ -132,7 +132,7 @@ const es = {
           "Dise\u00f1\u00e9 e impuls\u00e9 las integraciones cross-producto que conectan Numinap con TuMatch/Orkezto y con Propirent, y el modelo white-label multi-marca de TuMatch/Orkezto",
           "Coordinaci\u00f3n administrativa, financiera, contable y legal",
           "Gesti\u00f3n de red de +150 corredores activos",
-          "R\u00e9cord hist\u00f3rico de recaudaci\u00f3n: $6.3M CLP \u00b7 +40% en ventas de membres\u00edas \u00b7 ahorro operativo > $1.800.000 CLP",
+          "R\u00e9cord hist\u00f3rico de recaudaci\u00f3n: $6.3M CLP \u00b7 +40% en membres\u00edas nuevas (91 en 2025 frente a 65 en 2024) \u00b7 ahorro operativo > $1.800.000 CLP",
           "Revisi\u00f3n de arquitectura y seguridad en features cr\u00edticas (firma electr\u00f3nica, RLS multi-tenant)",
           "Supervisi\u00f3n de alumno en pr\u00e1ctica",
         ],
@@ -296,7 +296,7 @@ const en: Translations = {
       description: "I designed and built from scratch the CRM that runs TuMatch and powers its white-label brand Orkezto. It centralizes the commercial operations of a broker network in Chile and integrates six external platforms via REST APIs.",
       metrics: {
         leads: "leads", properties: "properties", production: "in production",
-        apis: "APIs integrated", sales: "membership sales", record: "CLP revenue record",
+        apis: "APIs integrated", sales: "new memberships, 2025 vs 2024", record: "CLP revenue record",
       },
     },
     numinapIntegration: {
@@ -367,7 +367,7 @@ const en: Translations = {
           "Designed and drove the cross-product integrations connecting Numinap to TuMatch/Orkezto and to Propirent, and TuMatch/Orkezto's multi-brand white-label model",
           "Administrative, financial, accounting, and legal coordination",
           "Management of a network of 150+ active brokers",
-          "All-time revenue record: $6.3M CLP \u00b7 +40% in membership sales \u00b7 operational savings > $1,800,000 CLP",
+          "All-time revenue record: $6.3M CLP \u00b7 +40% in new memberships (91 in 2025 vs 65 in 2024) \u00b7 operational savings > $1,800,000 CLP",
           "Architecture and security review on critical features (e-signature, multi-tenant RLS)",
           "Internship student supervision",
         ],
