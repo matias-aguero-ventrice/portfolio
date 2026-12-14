@@ -8,6 +8,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Caso de estudio",
     title: "CRM TuMatch / Orkezto",
     tagline: "Un CRM inmobiliario de marca blanca que opera dos marcas y muchas oficinas desde una sola base de código.",
+    illustrates: "Sostener varias marcas y oficinas sobre una sola base de código, sin duplicar el producto.",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Responsable del repositorio",
@@ -101,6 +102,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Case study",
     title: "TuMatch / Orkezto CRM",
     tagline: "A white-label real-estate CRM that runs two brands and many offices from a single codebase.",
+    illustrates: "Supporting several brands and offices on a single codebase, without duplicating the product.",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Repository owner",

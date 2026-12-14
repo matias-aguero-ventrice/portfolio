@@ -8,6 +8,7 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Caso de estudio",
     title: "Orvyt",
     tagline: "Una plataforma inmobiliaria multi-tenant para Latinoamérica: inmobiliarias, brokers, inversionistas y proveedores en un mismo sistema.",
+    illustrates: "Aislar los datos de cada cliente en la base y no solo en la interfaz, y cobrar sin confiar en el aviso de pago.",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Diseño de la arquitectura y desarrollo full-stack",
@@ -133,6 +134,7 @@ export const orvytCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Case study",
     title: "Orvyt",
     tagline: "A multi-tenant real-estate platform for Latin America: developers, brokers, investors and providers in one system.",
+    illustrates: "Isolating each customer's data in the database, not only in the interface, and charging without trusting the payment notice.",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Architecture design and full-stack development",
