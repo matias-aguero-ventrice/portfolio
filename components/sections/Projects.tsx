@@ -25,7 +25,6 @@ type ProjectData = {
   highlights?: string[];
   badge: { text: string; color: "green" | "orange" | "zinc" };
   metrics?: { label: string; value: string }[];
-  tall?: boolean;
   tags: string[];
   footer?: string;
   link?: { text: string; url: string };
@@ -93,7 +92,6 @@ export function Projects() {
       pill: t.projects.crm.featured,
       highlights: t.projects.crm.highlights,
       badge: { text: t.projects.badges.production, color: "green" },
-      tall: true,
       tags: ["Next.js", "TypeScript", "Supabase", "APIs REST"],
       caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/crm-tumatch" },
       footer: t.projects.confidential,
@@ -163,7 +161,7 @@ export function Projects() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {projects.map((project, i) => (
-            <TiltCard key={project.title} disabled={!!project.featured} className={`h-full ${project.featured ? "sm:col-span-2 lg:col-span-6" : project.tall ? "lg:col-span-2 lg:row-span-2" : i <= 3 ? "lg:col-span-4" : "lg:col-span-2"}`}>
+            <TiltCard key={project.title} disabled={!!project.featured} className={`h-full ${project.featured ? "sm:col-span-2 lg:col-span-6" : "lg:col-span-2"}`}>
             <SpotlightCard className="h-full">
             <motion.article
               className="border-glow-hover group relative flex h-full flex-col overflow-hidden rounded-xl border p-5 sm:p-6"
