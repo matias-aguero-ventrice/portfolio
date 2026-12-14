@@ -13,6 +13,7 @@ export type CaseStudyContent = {
   eyebrow: string;
   title: string;
   tagline: string;
+  illustrates?: string;
   meta: { role: string; status: string; stack: string; site: string };
   metaLabels: { role: string; status: string; stack: string; site: string };
   contextTitle: string;
@@ -51,6 +52,7 @@ export const misuperCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Caso de estudio",
     title: "MiSUPER",
     tagline: "Un sistema de gestión para comercios de barrio que sigue vendiendo cuando se corta internet.",
+    illustrates: "Diseñar para que el negocio siga funcionando cuando falla la conectividad.",
     metaLabels: { role: "Rol", status: "Estado", stack: "Stack", site: "Sitio" },
     meta: {
       role: "Diseño y desarrollo en solitario",
@@ -144,6 +146,7 @@ export const misuperCase: Record<"es" | "en", CaseStudyContent> = {
     eyebrow: "Case study",
     title: "MiSUPER",
     tagline: "A management system for neighborhood shops that keeps selling when the internet goes down.",
+    illustrates: "Designing so the business keeps running when connectivity fails.",
     metaLabels: { role: "Role", status: "Status", stack: "Stack", site: "Site" },
     meta: {
       role: "Solo design and development",

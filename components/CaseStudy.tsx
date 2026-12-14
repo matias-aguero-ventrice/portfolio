@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Link2 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { LangToggle } from "@/components/LangToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -20,6 +21,18 @@ export function CaseStudy({
 }) {
   const { locale } = useI18n();
   const c = content[locale];
+  const [copied, setCopied] = useState(false);
+  const es = locale === "es";
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href.split("#")[0]);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* sin permiso de portapapeles: no hacemos nada */
+    }
+  }
 
   return (
     <div style={{ backgroundColor: "var(--background)", color: "var(--text-primary)" }}>
@@ -51,6 +64,15 @@ export function CaseStudy({
         <p className="mt-4 max-w-2xl text-lg" style={{ color: "var(--text-secondary)" }}>
           {c.tagline}
         </p>
+
+        {c.illustrates && (
+          <p className="mt-6 max-w-2xl border-l-2 pl-4 text-sm" style={{ borderColor: "var(--accent)", color: "var(--text-secondary)" }}>
+            <span className="block font-mono text-[11px] font-semibold uppercase tracking-wider" style={{ color: "var(--accent-strong)" }}>
+              {es ? "Qué ilustra este caso" : "What this case illustrates"}
+            </span>
+            {c.illustrates}
+          </p>
+        )}
 
         <dl
           className="mt-8 grid gap-4 rounded-xl border p-5 sm:grid-cols-2"
@@ -238,6 +260,16 @@ export function CaseStudy({
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
+          <button
+            type="button"
+            onClick={copyLink}
+            aria-live="polite"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border px-6 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+            style={{ borderColor: "var(--border)" }}
+          >
+            {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+            {copied ? (es ? "Enlace copiado" : "Link copied") : es ? "Copiar enlace del caso" : "Copy case link"}
+          </button>
           <Link
             href="/#contacto"
             className="inline-flex items-center justify-center rounded-lg border px-6 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
