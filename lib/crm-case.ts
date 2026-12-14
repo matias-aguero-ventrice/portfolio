@@ -1,6 +1,5 @@
 /* Contenido del caso de estudio del CRM TuMatch / Orkezto (ES / EN).
-   Las cifras salen del repositorio privado, medidas el 14/12/2026 sobre el ultimo commit disponible (25/11/2026).
-   Sin capturas ni datos de clientes por confidencialidad. */
+      Sin capturas ni datos de clientes por confidencialidad. */
 import type { CaseStudyContent } from "@/lib/misuper-case";
 
 export const crmCase: Record<"es" | "en", CaseStudyContent> = {
@@ -40,7 +39,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
         problem:
           "Con varias oficinas en la misma base, un filtro olvidado en una pantalla alcanza para mostrar datos ajenos.",
         decision:
-          "Seguridad por fila en PostgreSQL: más de 130 políticas repartidas en las migraciones, con migraciones dedicadas a aislar los datos por organización y a restringir el acceso anónimo. Encima, un middleware valida la sesión, bloquea escrituras a los roles de solo lectura y hay límites de uso por Redis.",
+          "Seguridad por fila en PostgreSQL: políticas repartidas en las migraciones, con migraciones dedicadas a aislar los datos por organización y a restringir el acceso anónimo. Encima, un middleware valida la sesión, bloquea escrituras a los roles de solo lectura y hay límites de uso por Redis.",
         result:
           "Si una pantalla o un endpoint falla en filtrar, la base igual no entrega datos de otra organización. Las políticas se prueban junto con el resto del código.",
       },
@@ -82,12 +81,8 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
       },
     ],
     numbersTitle: "Cifras del repositorio",
-    numbers: [
-      { value: "199", label: "migraciones de base de datos" },
-      { value: "479", label: "endpoints de API" },
-      { value: "+10.000", label: "pruebas automáticas en más de 800 archivos" },
-    ],
-    numbersNote: "Medido en el repositorio el 14/12/2026, sobre el último commit disponible (25/11/2026). Las pruebas son un conteo aproximado de bloques it/test.",
+    numbers: [],
+    numbersNote: "",
     screensTitle: "",
     screens: [],
     confidentialNote:
@@ -137,7 +132,7 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
         problem:
           "With several offices in one database, a forgotten filter on a single screen is enough to show someone else's data.",
         decision:
-          "Row-level security in PostgreSQL: more than 130 policies across the migrations, with dedicated migrations to isolate data by organization and to restrict anonymous access. On top of that, a middleware validates the session, blocks writes for read-only roles, and Redis rate limits apply.",
+          "Row-level security in PostgreSQL: policies across the migrations, with dedicated migrations to isolate data by organization and to restrict anonymous access. On top of that, a middleware validates the session, blocks writes for read-only roles, and Redis rate limits apply.",
         result:
           "If a screen or endpoint fails to filter, the database still won't return another organization's data. The policies are tested alongside the rest of the code.",
       },
@@ -179,12 +174,8 @@ export const crmCase: Record<"es" | "en", CaseStudyContent> = {
       },
     ],
     numbersTitle: "Repository numbers",
-    numbers: [
-      { value: "199", label: "database migrations" },
-      { value: "479", label: "API endpoints" },
-      { value: "10,000+", label: "automated tests across 800+ files" },
-    ],
-    numbersNote: "Measured in the repository on 12/14/2026, on the latest available commit (11/25/2026). Tests are an approximate count of it/test blocks.",
+    numbers: [],
+    numbersNote: "",
     screensTitle: "",
     screens: [],
     confidentialNote:

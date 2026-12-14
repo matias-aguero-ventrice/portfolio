@@ -113,6 +113,7 @@ export function CaseStudy({
           </ol>
         </section>
 
+        {c.numbers.length > 0 ? (
         <section className="mt-14">
           <h2 className={sectionTitle}>{c.numbersTitle}</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -135,6 +136,7 @@ export function CaseStudy({
             {c.numbersNote}
           </p>
         </section>
+        ) : null}
 
         {c.screens.length > 0 ? (
       <section className="mt-14">
