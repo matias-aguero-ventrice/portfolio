@@ -113,6 +113,46 @@ export function CaseStudy({
           </ol>
         </section>
 
+        {c.diagram && (
+          <section className="mt-14">
+            <h2 className={sectionTitle}>{c.diagram.title}</h2>
+            <ol className="mt-6 space-y-0">
+              {c.diagram.steps.map((st, i, arr) => {
+                const color = st.tone === "ok" ? "#16a34a" : st.tone === "warn" ? "#d97706" : st.tone === "muted" ? "var(--text-secondary)" : "var(--accent)";
+                return (
+                  <li key={st.title} className="relative flex gap-4 pb-6 last:pb-0">
+                    {i < arr.length - 1 && (
+                      <span aria-hidden className="absolute left-[15px] top-8 bottom-0 w-px" style={{ backgroundColor: "var(--border)" }} />
+                    )}
+                    <span
+                      aria-hidden
+                      className="relative z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-semibold"
+                      style={{ borderColor: color, color, backgroundColor: "var(--background)" }}
+                    >
+                      {i + 1}
+                    </span>
+                    <div
+                      className="min-w-0 flex-1 rounded-xl border p-4"
+                      style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+                    >
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>
+                        {st.tag}
+                      </p>
+                      <p className="mt-1 font-semibold">{st.title}</p>
+                      <p className="mt-1 text-sm" style={{ color: "var(--text-secondary)" }}>
+                        {st.note}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="mt-3 text-xs" style={{ color: "var(--text-secondary)" }}>
+              {c.diagram.caption}
+            </p>
+          </section>
+        )}
+
         {c.numbers.length > 0 ? (
         <section className="mt-14">
           <h2 className={sectionTitle}>{c.numbersTitle}</h2>

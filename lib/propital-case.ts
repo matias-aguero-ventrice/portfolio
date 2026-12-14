@@ -86,6 +86,42 @@ export const propitalCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "Cómo entra un cambio al repositorio",
+      "caption": "Ilustrativo: esquema simplificado, sin datos reales.",
+      "steps": [
+            {
+                  "tag": "Entrada",
+                  "title": "Alguien propone un cambio",
+                  "note": "Puede ser una persona o un agente de IA.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Flujo",
+                  "title": "Pasa por el flujo obligatorio",
+                  "note": "Los mismos pasos para todos.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Revisión",
+                  "title": "Lo revisa alguien independiente",
+                  "note": "Contra criterios de aceptación definidos antes.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Guardas",
+                  "title": "Lo reversible pasa; lo irreversible frena",
+                  "note": "Solo las acciones que no se pueden deshacer piden confirmación.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Resultado",
+                  "title": "El cambio se integra",
+                  "note": "Con la revisión y las guardas registradas.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "Es el repositorio privado de una empresa, por eso no incluyo capturas, rutas internas, nombres de personas ni datos de infraestructura o de negocio. Puedo explicar cualquiera de estos puntos en una conversación.",
     pendingTitle: "",
@@ -175,6 +211,42 @@ export const propitalCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "How a change enters the repository",
+      "caption": "Illustrative: simplified diagram, no real data.",
+      "steps": [
+            {
+                  "tag": "Input",
+                  "title": "Someone proposes a change",
+                  "note": "A person or an AI agent.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Flow",
+                  "title": "It goes through the mandatory flow",
+                  "note": "The same steps for everyone.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Review",
+                  "title": "Someone independent reviews it",
+                  "note": "Against acceptance criteria defined beforehand.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Guards",
+                  "title": "Reversible passes; irreversible stops",
+                  "note": "Only actions that cannot be undone ask for confirmation.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Result",
+                  "title": "The change is merged",
+                  "note": "With the review and guards on record.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "This is a company's private repository, so I do not include screenshots, internal paths, names of people, or infrastructure or business data. I am happy to explain any of these points in a conversation.",
     pendingTitle: "",

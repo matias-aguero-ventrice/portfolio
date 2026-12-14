@@ -27,6 +27,11 @@ export type CaseStudyContent = {
   numbers: { value: string; label: string }[];
   screensTitle: string;
   screens: { src: string; alt: string }[];
+  diagram?: {
+    title: string;
+    caption: string;
+    steps: { tag: string; title: string; note: string; tone: "accent" | "ok" | "warn" | "muted" }[];
+  };
   confidentialNote?: string;
   pendingTitle: string;
   pending: string[];

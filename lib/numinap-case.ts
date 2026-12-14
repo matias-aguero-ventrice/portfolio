@@ -85,6 +85,42 @@ export const numinapCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "Cómo se calcula el índice de salud",
+      "caption": "Ilustrativo: esquema simplificado, sin datos reales.",
+      "steps": [
+            {
+                  "tag": "Entrada",
+                  "title": "Lo que la persona cargó",
+                  "note": "Ingresos, gastos, deudas y ahorros.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Cálculo",
+                  "title": "Cada pilar se mide por separado",
+                  "note": "Seis pilares, cada uno con su propia regla.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Control",
+                  "title": "¿Hay datos suficientes?",
+                  "note": "Si no, el pilar queda \"no evaluable\". Nunca se inventa un cero.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Resultado",
+                  "title": "Se combinan en un solo índice",
+                  "note": "Solo con los pilares que se pudieron evaluar.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Verificación",
+                  "title": "Web y móvil dan el mismo número",
+                  "note": "Pruebas de paridad entre plataformas.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "Este es un producto en operación con datos financieros de personas reales, por eso no muestro capturas, cifras de uso ni datos de usuarios. Puedo hacer una demo en vivo con datos de prueba si lo necesitás.",
     pendingTitle: "",
@@ -174,6 +210,42 @@ export const numinapCase: Record<"es" | "en", CaseStudyContent> = {
     numbers: [],
     screensTitle: "",
     screens: [],
+    diagram: {
+      "title": "How the health index is calculated",
+      "caption": "Illustrative: simplified diagram, no real data.",
+      "steps": [
+            {
+                  "tag": "Input",
+                  "title": "What the person entered",
+                  "note": "Income, expenses, debts and savings.",
+                  "tone": "muted"
+            },
+            {
+                  "tag": "Calculation",
+                  "title": "Each pillar is measured separately",
+                  "note": "Six pillars, each with its own rule.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Check",
+                  "title": "Is there enough data?",
+                  "note": "If not, the pillar is \"not evaluable\". A zero is never invented.",
+                  "tone": "warn"
+            },
+            {
+                  "tag": "Result",
+                  "title": "Combined into a single index",
+                  "note": "Only from the pillars that could be evaluated.",
+                  "tone": "accent"
+            },
+            {
+                  "tag": "Verification",
+                  "title": "Web and mobile give the same number",
+                  "note": "Parity tests across platforms.",
+                  "tone": "ok"
+            }
+      ]
+},
     confidentialNote:
       "This is a live product with the financial data of real people, so I do not show screenshots, usage figures or user data. I can give a live demo with test data if you need one.",
     pendingTitle: "",
