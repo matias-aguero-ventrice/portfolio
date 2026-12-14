@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 
@@ -12,7 +13,10 @@ export function Footer() {
     <footer className="w-full border-t px-4 py-6 sm:px-6 lg:px-8" style={{ borderColor: "var(--border)" }}>
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 sm:flex-row sm:justify-between">
         <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-          {personalInfo.displayName}
+          {personalInfo.displayName} ·{" "}
+          <Link href="/novedades" className="underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline">
+            Novedades / Updates
+          </Link>
         </p>
 
         <div className="flex items-center gap-1">
