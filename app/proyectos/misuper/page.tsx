@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MiSuperCase } from "@/components/MiSuperCase";
+import { CaseStudy } from "@/components/CaseStudy";
+import { misuperCase } from "@/lib/misuper-case";
 
 export const metadata: Metadata = {
   title: "MiSUPER — Caso de estudio | Matías Agüero Ventrice",
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function MiSuperCasePage() {
-  return <MiSuperCase />;
+  return <CaseStudy content={misuperCase} siteUrl="https://www.misuper.ar" />;
 }

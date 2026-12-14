@@ -101,6 +101,7 @@ export function Projects() {
         { label: t.projects.crm.metrics.record, value: "$6.3M" },
       ],
       tags: ["Next.js", "TypeScript", "Supabase", "Python", "APIs REST"],
+      caseLink: { text: t.projects.misuper.viewCase, href: "/proyectos/crm-tumatch" },
       footer: t.projects.confidential,
     },
     {
@@ -267,6 +268,12 @@ export function Projects() {
 
               {project.footer && (
                 <p className="mt-3 border-t pt-3 text-xs italic" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>{project.footer}</p>
+              )}
+              {project.caseLink && (
+                <Link href={project.caseLink.href} className="mt-3 inline-flex items-center gap-1 border-t pt-3 text-sm font-semibold transition-colors hover:text-[var(--accent)]" style={{ borderColor: "var(--border)", color: "var(--accent)" }}>
+                  {project.caseLink.text}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               )}
               {project.link && (
                 <a href={project.link.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 border-t pt-3 text-sm font-medium transition-colors hover:text-[var(--accent)]" style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}>
