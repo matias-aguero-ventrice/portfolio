@@ -57,7 +57,7 @@ const es = {
         "Plataformas externas integradas por API REST; incluye la integraci\u00f3n del portal TOCTOC y la conciliaci\u00f3n de pagos con MercadoPago",
       ],
       subtitle: "Sistema CRM corporativo multi-marca (TuMatch & Orkezto)",
-      description: "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch e impulsa su marca white-label Orkezto. Centraliza la operaci\u00f3n comercial de una red de corredores en Chile e integra seis plataformas externas v\u00eda APIs REST.",
+      description: "Dise\u00f1\u00e9 e implement\u00e9 desde cero el CRM que opera TuMatch e impulsa su marca white-label Orkezto. Centraliza la operaci\u00f3n comercial de una red de corredores en Chile e integra plataformas externas v\u00eda APIs REST.",
       metrics: {
         leads: "leads", properties: "propiedades", production: "en producci\u00f3n",
         apis: "APIs integradas", sales: "membres\u00edas nuevas, 2025 vs 2024",
@@ -290,7 +290,7 @@ const en: Translations = {
         "External platforms integrated through REST APIs; includes the TOCTOC portal integration and MercadoPago payment reconciliation",
       ],
       subtitle: "Multi-brand corporate CRM system (TuMatch & Orkezto)",
-      description: "I designed and built from scratch the CRM that runs TuMatch and powers its white-label brand Orkezto. It centralizes the commercial operations of a broker network in Chile and integrates six external platforms via REST APIs.",
+      description: "I designed and built from scratch the CRM that runs TuMatch and powers its white-label brand Orkezto. It centralizes the commercial operations of a broker network in Chile and integrates external platforms via REST APIs.",
       metrics: {
         leads: "leads", properties: "properties", production: "in production",
         apis: "APIs integrated", sales: "new memberships, 2025 vs 2024",
