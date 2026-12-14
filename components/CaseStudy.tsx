@@ -44,7 +44,7 @@ export function CaseStudy({
       </header>
 
       <main className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-        <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--accent)" }}>
+        <p className="font-mono text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--accent-strong)" }}>
           {c.eyebrow}
         </p>
         <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">{c.title}</h1>
@@ -85,7 +85,7 @@ export function CaseStudy({
                 style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
               >
                 <h3 className="flex items-baseline gap-3 text-lg font-semibold">
-                  <span className="font-mono text-sm" style={{ color: "var(--accent)" }}>
+                  <span className="font-mono text-sm" style={{ color: "var(--accent-strong)" }}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {d.title}
@@ -99,7 +99,7 @@ export function CaseStudy({
                     ] as const
                   ).map(([label, text]) => (
                     <div key={label}>
-                      <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--accent)" }}>
+                      <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--accent-strong)" }}>
                         {label}
                       </dt>
                       <dd className="mt-1" style={{ color: "var(--text-secondary)" }}>
@@ -118,7 +118,7 @@ export function CaseStudy({
             <h2 className={sectionTitle}>{c.diagram.title}</h2>
             <ol className="mt-6 space-y-0">
               {c.diagram.steps.map((st, i, arr) => {
-                const color = st.tone === "ok" ? "#16a34a" : st.tone === "warn" ? "#d97706" : st.tone === "muted" ? "var(--text-secondary)" : "var(--accent)";
+                const color = st.tone === "ok" ? "#16a34a" : st.tone === "warn" ? "#d97706" : st.tone === "muted" ? "var(--text-secondary)" : "var(--accent-strong)";
                 return (
                   <li key={st.title} className="relative flex gap-4 pb-6 last:pb-0">
                     {i < arr.length - 1 && (
@@ -163,7 +163,7 @@ export function CaseStudy({
                 className="rounded-xl border p-5"
                 style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
               >
-                <p className="text-3xl font-bold" style={{ color: "var(--accent)" }}>
+                <p className="text-3xl font-bold" style={{ color: "var(--accent-strong)" }}>
                   {n.value}
                 </p>
                 <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>
