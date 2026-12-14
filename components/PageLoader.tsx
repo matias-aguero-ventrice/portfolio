@@ -16,6 +16,9 @@ import { useEffect, useRef, useState } from "react";
      completa aunque el hilo principal esté ocupado hidratando la página.
    ============================================================================ */
 
+/* Clave de sessionStorage: la intro ya se vio en esta visita (la lee tambien el script de app/layout.tsx) */
+const INTRO_KEY = "intro-seen";
+
 const NAME = "MATÍAS AGÜERO VENTRICE";
 const ROLE = "HEAD OF PRODUCT & OPERATIONS";
 const SCRAMBLE_CHARS =
@@ -156,6 +159,7 @@ function Intro({ mounted, onDone }: { mounted: boolean; onDone: () => void }) {
 
   return (
     <div
+      data-intro
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
       style={{
         backgroundColor: C_BG,
@@ -314,9 +318,19 @@ export function PageLoader({ children }: { children: React.ReactNode }) {
   const safety = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    /* La intro se muestra una sola vez por visita (por pestana): no al recargar ni al volver
+       desde otra pagina. Un script en <head> ya oculta el panel con data-intro-seen para que no parpadee. */
+    try {
+      if (sessionStorage.getItem(INTRO_KEY)) {
+        setLoading(false);
+        return;
+      }
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      /* sin storage: se muestra normalmente */
+    }
     setMounted(true);
-    // Intro de marca: se reproduce siempre (es suave, sin destellos). El final
-    // lo dispara el reloj rAF (onDone); este timer es solo un fallback.
+    // El final lo dispara el reloj rAF (onDone); este timer es solo un fallback.
     safety.current = setTimeout(() => setLoading(false), SAFETY_MS);
     return () => {
       if (safety.current) clearTimeout(safety.current);

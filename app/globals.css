@@ -253,3 +253,8 @@ html[data-lang="en"] [data-l="es"] {
     }
   }
 }
+
+/* La intro de marca solo se ve una vez por visita: si ya se vio, el panel nunca aparece (ni en el HTML inicial) */
+html[data-intro-seen] [data-intro] {
+  display: none !important;
+}

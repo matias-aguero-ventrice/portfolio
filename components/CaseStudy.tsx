@@ -171,17 +171,19 @@ export function CaseStudy({
           )
         )}
 
-        <section className="mt-14">
-          <h2 className={sectionTitle}>{c.pendingTitle}</h2>
-          <ul className="mt-4 space-y-2" style={{ color: "var(--text-secondary)" }}>
-            {c.pending.map((p) => (
-              <li key={p} className="flex items-start gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {c.pending.length > 0 && (
+          <section className="mt-14">
+            <h2 className={sectionTitle}>{c.pendingTitle}</h2>
+            <ul className="mt-4 space-y-2" style={{ color: "var(--text-secondary)" }}>
+              {c.pending.map((p) => (
+                <li key={p} className="flex items-start gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--accent)" }} />
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-14 flex flex-col gap-3 sm:flex-row">
           {siteUrl && (
