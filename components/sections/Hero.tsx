@@ -53,7 +53,7 @@ export function Hero() {
 
       {/* Glow decorativo de fondo */}
       <div
-        className="scroll-drift pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="scroll-drift pointer-events-none absolute top-[50svh] left-1/2 -translate-x-1/2 -translate-y-1/2"
         style={{
           width: "min(600px, 80vw)",
           height: "min(600px, 80vw)",

@@ -36,17 +36,21 @@ export function TypingText({
   }, [text, speed, delay]);
 
   return (
-    <span className={className} style={style}>
-      {displayed}
-      <span
-        className={`inline-block w-[2px] align-middle ${done ? "animate-pulse" : ""}`}
-        style={{
-          height: "1em",
-          backgroundColor: "var(--accent)",
-          marginLeft: 2,
-          opacity: done ? 0 : 1,
-        }}
-      />
+    <span className={`grid ${className}`} style={style}>
+      {/* copia invisible del texto completo: reserva la altura final y evita saltos de diseno mientras se escribe */}
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1">{text}</span>
+      <span className="col-start-1 row-start-1">
+        {displayed}
+        <span
+          className={`inline-block w-[2px] align-middle ${done ? "animate-pulse" : ""}`}
+          style={{
+            height: "1em",
+            backgroundColor: "var(--accent)",
+            marginLeft: 2,
+            opacity: done ? 0 : 1,
+          }}
+        />
+      </span>
     </span>
   );
 }
