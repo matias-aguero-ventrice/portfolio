@@ -3,10 +3,13 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { m as motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "@/lib/i18n";
 import { X, Download, ExternalLink, Eye } from "lucide-react";
 
 /* Modal que se renderiza via portal para evitar problemas con transform parents */
 function CVModalPortal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { locale } = useI18n();
+  const file = locale === "en" ? "/cv-en.pdf" : "/cv.pdf";
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -36,7 +39,7 @@ function CVModalPortal({ open, onClose }: { open: boolean; onClose: () => void }
               <span className="text-sm font-medium" style={{ color: "var(--text-primary)" }}>CV</span>
               <div className="flex items-center gap-1">
                 <a
-                  href="/cv.pdf"
+                  href={file}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-md p-1.5 transition-colors hover:text-[var(--accent)]"
@@ -45,7 +48,7 @@ function CVModalPortal({ open, onClose }: { open: boolean; onClose: () => void }
                   <ExternalLink className="h-4 w-4" />
                 </a>
                 <a
-                  href="/cv.pdf"
+                  href={file}
                   download
                   className="rounded-md p-1.5 transition-colors hover:text-[var(--accent)]"
                   style={{ color: "var(--text-secondary)" }}
@@ -63,7 +66,7 @@ function CVModalPortal({ open, onClose }: { open: boolean; onClose: () => void }
             </div>
 
             <iframe
-              src="https://docs.google.com/viewer?url=https://matiasaguero.dev/cv.pdf&embedded=true"
+              src={`https://docs.google.com/viewer?url=https://matiasaguero.dev${file}&embedded=true`}
               className="w-full flex-1"
               title="CV"
               style={{ border: "none" }}
@@ -77,6 +80,7 @@ function CVModalPortal({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 export function CVModal() {
+  const { locale } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
@@ -87,7 +91,7 @@ export function CVModal() {
         style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
       >
         <Eye className="h-4 w-4" />
-        Ver CV
+        {locale === "en" ? "View CV" : "Ver CV"}
       </button>
       <CVModalPortal open={open} onClose={() => setOpen(false)} />
     </>
