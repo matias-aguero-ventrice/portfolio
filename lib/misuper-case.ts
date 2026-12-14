@@ -8,7 +8,7 @@ export type CaseDecision = {
   result: string;
 };
 
-export type MiSuperCase = {
+export type CaseStudyContent = {
   back: string;
   eyebrow: string;
   title: string;
@@ -27,6 +27,7 @@ export type MiSuperCase = {
   numbers: { value: string; label: string }[];
   screensTitle: string;
   screens: { src: string; alt: string }[];
+  confidentialNote?: string;
   pendingTitle: string;
   pending: string[];
   ctaSite: string;
@@ -39,7 +40,7 @@ const screens = (alts: string[]) =>
     alt: alts[i],
   }));
 
-export const misuperCase: Record<"es" | "en", MiSuperCase> = {
+export const misuperCase: Record<"es" | "en", CaseStudyContent> = {
   es: {
     back: "Volver al portfolio",
     eyebrow: "Caso de estudio",

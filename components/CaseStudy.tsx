@@ -7,13 +7,19 @@ import { Footer } from "@/components/Footer";
 import { LangToggle } from "@/components/LangToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useI18n } from "@/lib/i18n";
-import { misuperCase } from "@/lib/misuper-case";
+import type { CaseStudyContent } from "@/lib/misuper-case";
 
 const sectionTitle = "text-2xl font-bold tracking-tight sm:text-3xl";
 
-export function MiSuperCase() {
+export function CaseStudy({
+  content,
+  siteUrl,
+}: {
+  content: Record<"es" | "en", CaseStudyContent>;
+  siteUrl?: string;
+}) {
   const { locale } = useI18n();
-  const c = misuperCase[locale];
+  const c = content[locale];
 
   return (
     <div style={{ backgroundColor: "var(--background)", color: "var(--text-primary)" }}>
@@ -50,7 +56,7 @@ export function MiSuperCase() {
           className="mt-8 grid gap-4 rounded-xl border p-5 sm:grid-cols-2"
           style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
         >
-          {(["role", "status", "stack", "site"] as const).map((key) => (
+          {(["role", "status", "stack", "site"] as const).filter((key) => c.meta[key]).map((key) => (
             <div key={key} className={key === "stack" ? "sm:col-span-2" : undefined}>
               <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--text-secondary)" }}>
                 {c.metaLabels[key]}
@@ -130,25 +136,38 @@ export function MiSuperCase() {
           </p>
         </section>
 
-        <section className="mt-14">
-          <h2 className={sectionTitle}>{c.screensTitle}</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            {c.screens.map((s) => (
-              <figure
-                key={s.src}
-                className="scroll-shot overflow-hidden rounded-xl border"
-                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+        {c.screens.length > 0 ? (
+      <section className="mt-14">
+            <h2 className={sectionTitle}>{c.screensTitle}</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {c.screens.map((s) => (
+                <figure
+                  key={s.src}
+                  className="scroll-shot overflow-hidden rounded-xl border"
+                  style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
+                >
+                  <div className="relative aspect-[16/10] w-full">
+                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-contain" />
+                  </div>
+                  <figcaption className="border-t px-4 py-3 text-xs" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
+                    {s.alt}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ) : (
+          c.confidentialNote && (
+            <section className="mt-14">
+              <p
+                className="rounded-xl border p-5 text-sm"
+                style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)", color: "var(--text-secondary)" }}
               >
-                <div className="relative aspect-[16/10] w-full">
-                  <Image src={s.src} alt={s.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-contain" />
-                </div>
-                <figcaption className="border-t px-4 py-3 text-xs" style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}>
-                  {s.alt}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
+                {c.confidentialNote}
+              </p>
+            </section>
+          )
+        )}
 
         <section className="mt-14">
           <h2 className={sectionTitle}>{c.pendingTitle}</h2>
@@ -163,16 +182,18 @@ export function MiSuperCase() {
         </section>
 
         <div className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <a
-            href="https://www.misuper.ar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
-            style={{ backgroundColor: "var(--accent-strong)" }}
-          >
-            {c.ctaSite}
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          {siteUrl && (
+            <a
+              href={siteUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110"
+              style={{ backgroundColor: "var(--accent-strong)" }}
+            >
+              {c.ctaSite}
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
           <Link
             href="/#contacto"
             className="inline-flex items-center justify-center rounded-lg border px-6 py-3 text-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
