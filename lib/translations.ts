@@ -191,7 +191,7 @@ const es = {
   },
   contact: {
     title: "Trabajemos juntos",
-    subtitle: "Disponible para conversar sobre producto, tecnología y operaciones — remoto o presencial en San Juan. Respondo todos los mensajes en menos de 24 horas.",
+    subtitle: "Disponible para conversar sobre producto, tecnología y operaciones — remoto o presencial en San Juan.",
     scanQr: "Escane\u00e1 el QR para hablarme por WhatsApp",
     saveContact: "Guardar contacto",
     downloadVcard: "Descargar vCard",
@@ -428,7 +428,7 @@ const en: Translations = {
   },
   contact: {
     title: "Let's work together",
-    subtitle: "Open to conversations about product, technology, and operations — remote or on-site in San Juan. I reply to all messages within 24 hours.",
+    subtitle: "Open to conversations about product, technology, and operations — remote or on-site in San Juan.",
     scanQr: "Scan the QR to reach me on WhatsApp",
     saveContact: "Save contact",
     downloadVcard: "Download vCard",
