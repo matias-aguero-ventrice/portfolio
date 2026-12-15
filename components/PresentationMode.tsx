@@ -5,53 +5,87 @@ import { m as motion, AnimatePresence } from "framer-motion";
 import { Play, Square } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
 
-const sections = [
-  "#sobre-mi",
-  "#proyectos",
-  "#stack",
-  "#experiencia",
-  "#educacion",
-  "#contacto",
+/* Cada paso: seccion y tiempo de permanencia. Las secciones "cine" se recorren
+   despacio, a ritmo de lectura, para que se vean los capitulos del video. */
+type Step = { sel: string; hold: number; cine?: boolean };
+const CINE_MS = 16000;
+const steps: Step[] = [
+  { sel: "#software", hold: 1400 + CINE_MS + 600, cine: true },
+  { sel: "#inicio", hold: 4000 },
+  { sel: "#sobre-mi", hold: 3500 },
+  { sel: "#proyectos", hold: 3500 },
+  { sel: "#made-in-3d", hold: 1400 + CINE_MS + 600, cine: true },
+  { sel: "#stack", hold: 3500 },
+  { sel: "#experiencia", hold: 3500 },
+  { sel: "#educacion", hold: 3500 },
+  { sel: "#contacto", hold: 3500 },
 ];
+
+/* Scroll lineal (velocidad constante) hasta una posicion, en ms */
+function scrollLinear(y: number, ms: number, rafRef: { current: number }) {
+  const lenis = window.__lenis;
+  if (lenis) {
+    lenis.scrollTo(y, { duration: ms / 1000, easing: (t: number) => t });
+    return;
+  }
+  const from = window.scrollY;
+  const t0 = performance.now();
+  const tick = (now: number) => {
+    const k = Math.min(1, (now - t0) / ms);
+    window.scrollTo(0, from + (y - from) * k);
+    if (k < 1) rafRef.current = requestAnimationFrame(tick);
+  };
+  rafRef.current = requestAnimationFrame(tick);
+}
 
 /* Modo presentación: auto-scroll suave por las secciones */
 export function PresentationMode() {
   const [running, setRunning] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const indexRef = useRef(0);
+  const rafRef = useRef(0);
+  const cineTimer = useRef<ReturnType<typeof setTimeout>>(null);
 
-  const scrollToSection = useCallback((index: number) => {
-    if (index >= sections.length) {
+  const run = useCallback((index: number) => {
+    if (index >= steps.length) {
       setRunning(false);
-      indexRef.current = 0;
       smoothScrollTo(0);
       return;
     }
-    const el = document.querySelector(sections[index]);
+    const step = steps[index];
+    const el = document.querySelector<HTMLElement>(step.sel);
     if (el) {
       smoothScrollTo(el);
-      indexRef.current = index + 1;
-      timeoutRef.current = setTimeout(() => scrollToSection(index + 1), 3500);
+      if (step.cine) {
+        // espera a llegar al inicio del visor y lo recorre a velocidad constante
+        cineTimer.current = setTimeout(() => {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          scrollLinear(top + el.offsetHeight - window.innerHeight, CINE_MS, rafRef);
+        }, 1400);
+      }
     }
+    timeoutRef.current = setTimeout(() => run(index + 1), step.hold);
   }, []);
 
   const start = () => {
     setRunning(true);
     smoothScrollTo(0);
-    timeoutRef.current = setTimeout(() => scrollToSection(0), 1500);
+    timeoutRef.current = setTimeout(() => run(0), 1000);
   };
 
   const stop = () => {
     setRunning(false);
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    indexRef.current = 0;
+    if (cineTimer.current) clearTimeout(cineTimer.current);
+    cancelAnimationFrame(rafRef.current);
+    const lenis = window.__lenis;
+    if (lenis) lenis.scrollTo(window.scrollY, { immediate: true });
   };
 
   return (
     <AnimatePresence>
       <motion.button
         onClick={running ? stop : start}
-        data-chrome className="fixed right-5 bottom-20 z-50 hidden rounded-full border p-3 shadow-lg transition-colors hover:border-[var(--accent)] sm:flex"
+        {...(running ? {} : { "data-chrome": "" })} className="fixed right-5 bottom-20 z-50 hidden rounded-full border p-3 shadow-lg transition-colors hover:border-[var(--accent)] sm:flex"
         style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
