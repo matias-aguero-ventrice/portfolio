@@ -191,8 +191,8 @@ body::after {
     }
     .scroll-hero-out {
       animation: hero-out linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 85vh;
+      animation-timeline: view();
+      animation-range: exit 0% exit 85%;
     }
 
     /* El glow del fondo se mueve mas lento que el contenido (parallax) */
@@ -201,8 +201,8 @@ body::after {
     }
     .scroll-drift {
       animation: glow-drift linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
     }
 
     /* Los separadores se dibujan de izquierda a derecha al entrar en pantalla */
@@ -279,3 +279,7 @@ html[data-intro-seen] [data-intro] {
     transform: none;
   }
 }
+
+/* Mientras corre la intro de video se oculta la interfaz fija (barra, botones flotantes) */
+[data-chrome] { transition: opacity 400ms ease, visibility 400ms; }
+html[data-cinema="on"] [data-chrome] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }

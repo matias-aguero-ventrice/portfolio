@@ -3,7 +3,8 @@ export type CinemaContent = {
   label: string;
   status: string;
   hint: string;
-  closing: { kicker: string; title: string; text: string; cta: string };
+  closing: { kicker: string; title: string; text: string; cta: string; href?: string };
+  skip?: string;
   chapters: { name: string; line: string }[];
   alt: string;
 };

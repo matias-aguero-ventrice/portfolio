@@ -45,7 +45,7 @@ const stagger = {
 export function Hero() {
   const { t, locale } = useI18n();
   return (
-    <section className="relative flex min-h-svh w-full items-center overflow-hidden px-4 pt-16 pb-12 sm:px-6 lg:px-8">
+    <section id="inicio" className="relative flex min-h-svh w-full items-center overflow-hidden px-4 pt-16 pb-12 sm:px-6 lg:px-8">
       {/* Grid interactivo de fondo */}
       <div className="pointer-events-auto absolute inset-0 hidden md:block">
         <GridBackground />
