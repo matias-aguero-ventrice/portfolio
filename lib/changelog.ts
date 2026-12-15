@@ -43,6 +43,18 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     logTitle: "Registro de cambios",
     log: [
       {
+        date: "15 de diciembre de 2026",
+        title: "Made In 3D, vista previa de enlaces y CV",
+        items: [
+          "Nueva sección cinematográfica de Made In 3D: un video de 10 segundos que avanza con el scroll, con tres capítulos (producción, diseño y postventa, administración) y un cierre.",
+          "La sección respeta \"reducir movimiento\" (muestra una imagen fija) y el video se descarga solo al acercarse.",
+          "Vista previa de enlaces rediseñada: imagen legible en miniatura, título y descripción más cortos, y dirección canónica con www.",
+          "Nueva sección \"Cómo trabajo\": cinco principios, cada uno con enlace al caso donde se ven.",
+          "CV actualizado en español e inglés, alineado con el sitio, con resumen corto y viñetas con resultado; el enlace cambia según el idioma.",
+          "Medición de calidad automática (Lighthouse) en cada cambio.",
+        ],
+      },
+      {
         date: "14 de diciembre de 2026",
         title: "Casos de estudio, sala de decisiones y calidad",
         items: [
@@ -90,6 +102,18 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     },
     logTitle: "Change log",
     log: [
+      {
+        date: "15 December 2026",
+        title: "Made In 3D, link preview and CV",
+        items: [
+          "New cinematic Made In 3D section: a 10-second video driven by scroll, with three chapters (production, design and after-sales, administration) and a closing scene.",
+          "The section honours \"reduce motion\" (shows a still image) and the video only downloads when you get close.",
+          "Redesigned link preview: image legible at thumbnail size, shorter title and description, and canonical address with www.",
+          "New \"How I work\" section: five principles, each linking to the case where they show.",
+          "CV updated in Spanish and English, aligned with the site, with a short summary and result-focused bullets; the link follows the language.",
+          "Automated quality measurement (Lighthouse) on every change.",
+        ],
+      },
       {
         date: "14 December 2026",
         title: "Case studies, decision room and quality",
