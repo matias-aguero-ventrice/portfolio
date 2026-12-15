@@ -5,6 +5,7 @@ export type CinemaContent = {
   hint: string;
   closing: { kicker: string; title: string; text: string; cta: string; href?: string };
   skip?: string;
+  present?: string;
   chapters: { name: string; line: string }[];
   alt: string;
 };

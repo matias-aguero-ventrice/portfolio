@@ -157,9 +157,26 @@ export function Cinema({ id, asset, content, immersive = false }: { id: string; 
 
           {/* Saltar la intro */}
           {immersive && !closing && c.skip && (
-            <a href={`#${"inicio"}`} className="absolute right-5 top-14 z-10 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-white sm:right-10 sm:top-16" style={{ borderColor: "#3f3f46", color: "#a1a1aa", backgroundColor: "rgba(7,7,10,.4)" }}>
-              {c.skip} →
-            </a>
+            <div className="absolute right-5 top-14 z-10 flex items-center gap-2 sm:right-10 sm:top-16">
+              {c.present && (
+                <button
+                  type="button"
+                  data-present-btn
+                  onClick={() => {
+                    // si la presentacion aun no se monto (carga diferida), queda pendiente
+                    (window as unknown as { __presentPending?: boolean }).__presentPending = true;
+                    window.dispatchEvent(new Event("presentation:start"));
+                  }}
+                  className="rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-white"
+                  style={{ borderColor: AMBER, color: AMBER, backgroundColor: "rgba(7,7,10,.4)" }}
+                >
+                  ▶ {c.present}
+                </button>
+              )}
+              <a href="#inicio" className="rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-white" style={{ borderColor: "#3f3f46", color: "#a1a1aa", backgroundColor: "rgba(7,7,10,.4)" }}>
+                {c.skip} →
+              </a>
+            </div>
           )}
 
           {/* Capitulo */}

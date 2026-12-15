@@ -7,6 +7,7 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
     status: "En producción",
     hint: "Seguí bajando",
     skip: "Saltar intro",
+    present: "Ver presentación",
     alt: "Escritorio de desarrollo con código en pantalla y un tablero con gráficos naranjas",
     chapters: [
       { name: "Arquitectura", line: "Multi-tenant, aislamiento por fila y pagos verificados, desde la primera línea de código." },
@@ -26,6 +27,7 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
     status: "In production",
     hint: "Keep scrolling",
     skip: "Skip intro",
+    present: "Watch the tour",
     alt: "A developer desk with code on screen and a dashboard with orange charts",
     chapters: [
       { name: "Architecture", line: "Multi-tenant, row-level isolation and verified payments, from the first line of code." },
