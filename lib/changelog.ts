@@ -44,8 +44,9 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     log: [
       {
         date: "15 de diciembre de 2026",
-        title: "Made In 3D, vista previa de enlaces y CV",
+        title: "Software y Made In 3D en video, vista previa de enlaces y CV",
         items: [
+          "Nueva primera pantalla de software: un video de 10 segundos que avanza con el scroll, con tres capítulos (arquitectura, integraciones, producto) y un cierre, antes del perfil.",
           "Nueva sección cinematográfica de Made In 3D: un video de 10 segundos que avanza con el scroll, con tres capítulos (producción, diseño y postventa, administración) y un cierre.",
           "La sección respeta \"reducir movimiento\" (muestra una imagen fija) y el video se descarga solo al acercarse.",
           "Vista previa de enlaces rediseñada: imagen legible en miniatura, título y descripción más cortos, y dirección canónica con www.",
@@ -104,8 +105,9 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     log: [
       {
         date: "15 December 2026",
-        title: "Made In 3D, link preview and CV",
+        title: "Software and Made In 3D on video, link preview and CV",
         items: [
+          "New software opening screen: a 10-second video driven by scroll, with three chapters (architecture, integrations, product) and a closing scene, shown before the profile.",
           "New cinematic Made In 3D section: a 10-second video driven by scroll, with three chapters (production, design and after-sales, administration) and a closing scene.",
           "The section honours \"reduce motion\" (shows a still image) and the video only downloads when you get close.",
           "Redesigned link preview: image legible at thumbnail size, shorter title and description, and canonical address with www.",
