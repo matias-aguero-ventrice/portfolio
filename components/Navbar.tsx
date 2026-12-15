@@ -53,7 +53,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
+    <header data-chrome className="fixed top-0 left-0 right-0 z-50">
       <nav
         className="w-full border-b transition-all duration-300"
         style={{

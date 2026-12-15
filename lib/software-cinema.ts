@@ -6,6 +6,7 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
     label: "Software",
     status: "En producción",
     hint: "Seguí bajando",
+    skip: "Saltar intro",
     alt: "Escritorio de desarrollo con código en pantalla y un tablero con gráficos naranjas",
     chapters: [
       { name: "Arquitectura", line: "Multi-tenant, autenticación y pagos pensados desde la base." },
@@ -16,13 +17,15 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
       kicker: "Producto y software",
       title: "Del código a la operación",
       text: "Diseño y desarrollo software de producto: CRM, integraciones y plataformas que hoy están en producción.",
-      cta: "Hablemos",
+      cta: "Conocé mi perfil",
+      href: "#inicio",
     },
   },
   en: {
     label: "Software",
     status: "In production",
     hint: "Keep scrolling",
+    skip: "Skip intro",
     alt: "A developer desk with code on screen and a dashboard with orange charts",
     chapters: [
       { name: "Architecture", line: "Multi-tenant, authentication and payments designed from the ground up." },
@@ -33,7 +36,8 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
       kicker: "Product and software",
       title: "From code to operations",
       text: "I design and build product software: CRM, integrations and platforms that are live in production today.",
-      cta: "Let's talk",
+      cta: "Meet me",
+      href: "#inicio",
     },
   },
 };

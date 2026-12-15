@@ -68,7 +68,7 @@ export function ChatBot() {
         {!open && (
           <motion.button
             onClick={() => setOpen(true)}
-            className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border px-4 py-3 shadow-lg transition-colors hover:border-[var(--accent)]"
+            data-chrome className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full border px-4 py-3 shadow-lg transition-colors hover:border-[var(--accent)]"
             style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)" }}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -88,7 +88,7 @@ export function ChatBot() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed bottom-5 left-5 z-50 flex w-[340px] flex-col overflow-hidden rounded-xl border shadow-2xl sm:w-[380px]"
+            data-chrome className="fixed bottom-5 left-5 z-50 flex w-[340px] flex-col overflow-hidden rounded-xl border shadow-2xl sm:w-[380px]"
             style={{ backgroundColor: "var(--surface)", borderColor: "var(--border)", height: 480 }}
             initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

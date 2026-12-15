@@ -8,7 +8,7 @@ const TOP = 0; // el visor ocupa toda la pantalla; la barra de navegacion queda 
 const AMBER = "#f5a524";
 
 /* Recorrido tipo "visor": el video avanza y retrocede con el scroll. */
-export function Cinema({ id, asset, content }: { id: string; asset: string; content: Record<"es" | "en", CinemaContent> }) {
+export function Cinema({ id, asset, content, immersive = false }: { id: string; asset: string; content: Record<"es" | "en", CinemaContent>; immersive?: boolean }) {
   const { locale } = useI18n();
   const c = content[locale];
   const total = c.chapters.length;
@@ -54,6 +54,12 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
       const r = el.getBoundingClientRect();
       const span = Math.max(r.height - st.offsetHeight, 1);
       const p = Math.min(1, Math.max(0, (TOP - r.top) / span));
+      if (immersive) {
+        // oculta la interfaz fija mientras el visor ocupa la pantalla
+        const on = r.top < 1 && r.bottom > window.innerHeight * 0.6;
+        if (on) document.documentElement.dataset.cinema = "on";
+        else delete document.documentElement.dataset.cinema;
+      }
       setAct((prev) => {
         const a = Math.min(acts - 1, Math.floor(p * acts));
         return prev === a ? prev : a;
@@ -71,8 +77,9 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
+      if (immersive) delete document.documentElement.dataset.cinema;
     };
-  }, [acts, total, reduced]);
+  }, [acts, total, reduced, immersive]);
 
   /* Suaviza el salto de tiempo del video para que no se sienta a tirones */
   useEffect(() => {
@@ -137,7 +144,7 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
           </div>
 
           {/* Cabecera del visor */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-[76px] flex items-center justify-between px-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:px-10 sm:text-xs" style={{ color: "#a1a1aa" }}>
+          <div aria-hidden="true" className={`absolute inset-x-0 ${immersive ? "top-5" : "top-[76px]"} flex items-center justify-between px-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:px-10 sm:text-xs`} style={{ color: "#a1a1aa" }}>
             <span>
               <span style={{ color: AMBER }}>■</span> {c.label} {"// "}{c.status}
             </span>
@@ -147,6 +154,13 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
               </span>
             )}
           </div>
+
+          {/* Saltar la intro */}
+          {immersive && !closing && c.skip && (
+            <a href={`#${"inicio"}`} className="absolute right-5 top-14 z-10 rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors hover:text-white sm:right-10 sm:top-16" style={{ borderColor: "#3f3f46", color: "#a1a1aa", backgroundColor: "rgba(7,7,10,.4)" }}>
+              {c.skip} →
+            </a>
+          )}
 
           {/* Capitulo */}
           {!closing && (
@@ -165,7 +179,7 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
               <p className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: AMBER }}>{"// " + c.closing.kicker}</p>
               <h2 className="mt-3 text-5xl font-extrabold tracking-tight sm:text-7xl">{c.closing.title}</h2>
               <p className="mt-4 max-w-xl text-sm sm:text-base" style={{ color: "#d4d4d8" }}>{c.closing.text}</p>
-              <a href="#contacto" className="mt-7 rounded-full px-6 py-3 text-sm font-semibold" style={{ backgroundColor: AMBER, color: "#0a0a0a" }}>
+              <a href={c.closing.href ?? "#contacto"} className="mt-7 rounded-full px-6 py-3 text-sm font-semibold" style={{ backgroundColor: AMBER, color: "#0a0a0a" }}>
                 {c.closing.cta} →
               </a>
             </div>
