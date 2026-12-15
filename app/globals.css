@@ -262,3 +262,20 @@ html[data-lang="en"] [data-l="es"] {
 html[data-intro-seen] [data-intro] {
   display: none !important;
 }
+
+/* Recorrido cinematografico de MiSUPER: entrada del texto de cada capitulo */
+@media (prefers-reduced-motion: no-preference) {
+  .cine-in {
+    animation: cine-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes cine-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

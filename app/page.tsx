@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { LazyProductLayers } from "@/components/sections/LazyProductLayers";
 import { HowIWork } from "@/components/sections/HowIWork";
+import { Made3DCinema } from "@/components/cinema/Made3DCinema";
 import { LazyDecisionRoom } from "@/components/sections/LazyDecisionRoom";
 import { Projects } from "@/components/sections/Projects";
 import { Stack } from "@/components/sections/Stack";
@@ -47,6 +48,8 @@ export default function Home() {
         <LazyProductLayers />
         <SectionDivider />
         <Projects />
+        <SectionDivider />
+        <Made3DCinema />
         <SectionDivider />
         <HowIWork />
         <SectionDivider />
