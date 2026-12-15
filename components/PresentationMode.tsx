@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { Play, Square } from "lucide-react";
 import { smoothScrollTo } from "@/lib/scroll";
@@ -67,10 +67,32 @@ export function PresentationMode() {
   }, []);
 
   const start = () => {
+    if (running) return;
     setRunning(true);
     smoothScrollTo(0);
     timeoutRef.current = setTimeout(() => run(0), 1000);
   };
+
+  /* Permite iniciar la presentacion desde otros componentes (por ejemplo la intro) */
+  const startRef = useRef(start);
+  startRef.current = start;
+  useEffect(() => {
+    const w = window as unknown as { __presentPending?: boolean };
+    const on = () => {
+      w.__presentPending = false;
+      startRef.current();
+    };
+    if (w.__presentPending) on();
+    window.addEventListener("presentation:start", on);
+    return () => window.removeEventListener("presentation:start", on);
+  }, []);
+  useEffect(() => {
+    if (running) document.documentElement.dataset.presenting = "on";
+    else delete document.documentElement.dataset.presenting;
+    return () => {
+      delete document.documentElement.dataset.presenting;
+    };
+  }, [running]);
 
   const stop = () => {
     setRunning(false);
@@ -80,6 +102,17 @@ export function PresentationMode() {
     const lenis = window.__lenis;
     if (lenis) lenis.scrollTo(window.scrollY, { immediate: true });
   };
+
+  /* Si el visitante toma el control (rueda, toque o teclado), la presentacion se detiene */
+  const stopRef = useRef(stop);
+  stopRef.current = stop;
+  useEffect(() => {
+    if (!running) return;
+    const halt = () => stopRef.current();
+    const evs = ["wheel", "touchstart", "keydown"] as const;
+    evs.forEach((e) => window.addEventListener(e, halt, { passive: true }));
+    return () => evs.forEach((e) => window.removeEventListener(e, halt));
+  }, [running]);
 
   return (
     <AnimatePresence>

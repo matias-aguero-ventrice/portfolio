@@ -283,3 +283,4 @@ html[data-intro-seen] [data-intro] {
 /* Mientras corre la intro de video se oculta la interfaz fija (barra, botones flotantes) */
 [data-chrome] { transition: opacity 400ms ease, visibility 400ms; }
 html[data-cinema="on"] [data-chrome] { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+html[data-presenting="on"] [data-present-btn] { display: none; }
