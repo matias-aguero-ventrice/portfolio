@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import type { CinemaContent } from "@/lib/made3d-cinema";
 
-const TOP = 64; // barra de navegacion (px)
+const TOP = 0; // el visor ocupa toda la pantalla; la barra de navegacion queda encima
 const AMBER = "#f5a524";
 
 /* Recorrido tipo "visor": el video avanza y retrocede con el scroll. */
@@ -117,32 +117,27 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
   return (
     <section id={id} className="w-full" style={{ backgroundColor: "#07070a" }}>
       <div ref={wrap} style={{ height: `calc(100svh + 60svh * ${acts})` }}>
-        <div ref={stick} className="sticky overflow-hidden" style={{ top: TOP, height: `calc(100svh - ${TOP}px)`, color: "#f4f4f5" }}>
-          {/* Toma */}
-          <div className="absolute inset-x-0 top-12 flex justify-center" style={{ height: "calc(100% - 230px)" }}>
-            <div className="relative h-full max-w-[96vw] overflow-hidden" style={{ aspectRatio: "16 / 9", boxShadow: "0 0 0 1px #27272a, 0 30px 90px rgba(0,0,0,.7)" }}>
-              <video
-                ref={video}
-                className="absolute inset-0 h-full w-full object-cover"
-                muted
-                playsInline
-                preload={load ? "auto" : "none"}
-                poster={`/cine/${asset}-poster.webp`}
-                aria-label={c.alt}
-                style={{ opacity: closing ? 0.3 : 1, filter: closing ? "blur(3px)" : "none", transition: "opacity 600ms ease, filter 600ms ease" }}
-              >
-                {load && <source src={`/cine/${asset}.webm`} type="video/webm" />}
-                {load && <source src={`/cine/${asset}.mp4`} type="video/mp4" />}
-              </video>
-              <div className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(0,0,0,.5) 100%)" }} />
-              {["left-3 top-3 border-l-2 border-t-2", "right-3 top-3 border-r-2 border-t-2", "left-3 bottom-3 border-l-2 border-b-2", "right-3 bottom-3 border-r-2 border-b-2"].map((cls) => (
-                <span key={cls} aria-hidden="true" className={`pointer-events-none absolute h-5 w-5 ${cls}`} style={{ borderColor: AMBER }} />
-              ))}
-            </div>
+        <div ref={stick} className="sticky overflow-hidden" style={{ top: TOP, height: "100svh", color: "#f4f4f5" }}>
+          {/* Toma a pantalla completa */}
+          <div className="absolute inset-0">
+            <video
+              ref={video}
+              className="absolute inset-0 h-full w-full object-cover"
+              muted
+              playsInline
+              preload={load ? "auto" : "none"}
+              poster={`/cine/${asset}-poster.webp`}
+              aria-label={c.alt}
+              style={{ opacity: closing ? 0.3 : 1, filter: closing ? "blur(6px)" : "none", transition: "opacity 600ms ease, filter 600ms ease" }}
+            >
+              {load && <source src={`/cine/${asset}.webm`} type="video/webm" />}
+              {load && <source src={`/cine/${asset}.mp4`} type="video/mp4" />}
+            </video>
+            <div className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(to top, rgba(7,7,10,.92) 0%, rgba(7,7,10,.55) 32%, rgba(7,7,10,0) 62%), linear-gradient(to bottom, rgba(7,7,10,.7) 0%, rgba(7,7,10,0) 22%)" }} />
           </div>
 
           {/* Cabecera del visor */}
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-4 font-mono text-[11px] uppercase tracking-[0.16em] sm:px-8 sm:text-xs" style={{ color: "#a1a1aa" }}>
+          <div aria-hidden="true" className="absolute inset-x-0 top-[76px] flex items-center justify-between px-5 font-mono text-[11px] uppercase tracking-[0.16em] sm:px-10 sm:text-xs" style={{ color: "#a1a1aa" }}>
             <span>
               <span style={{ color: AMBER }}>■</span> {c.label} {"// "}{c.status}
             </span>
@@ -155,12 +150,12 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
 
           {/* Capitulo */}
           {!closing && (
-            <div key={act} className="cine-in absolute inset-x-0 bottom-[68px] px-4 sm:px-10">
+            <div key={act} className="cine-in absolute inset-x-0 bottom-24 px-5 sm:bottom-28 sm:px-10">
               <p aria-hidden="true" className="font-mono text-xs uppercase tracking-[0.18em]" style={{ color: AMBER }}>
                 {"// "}{String(act + 1).padStart(2, "0")}
               </p>
-              <p className="mt-1 text-3xl font-extrabold uppercase leading-none tracking-tight sm:text-5xl">{ch.name}</p>
-              <p className="mt-2 max-w-xl text-sm sm:text-base" style={{ color: "#d4d4d8" }}>{ch.line}</p>
+              <p className="mt-2 text-4xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-7xl">{ch.name}</p>
+              <p className="mt-3 max-w-xl text-base sm:text-lg" style={{ color: "#e4e4e7" }}>{ch.line}</p>
             </div>
           )}
 
@@ -177,7 +172,7 @@ export function Cinema({ id, asset, content }: { id: string; asset: string; cont
           )}
 
           {/* Linea de tiempo */}
-          <div className="absolute inset-x-4 bottom-5 sm:inset-x-10" aria-hidden="true">
+          <div className="absolute inset-x-5 bottom-6 sm:inset-x-10" aria-hidden="true">
             <div className="relative h-px w-full" style={{ backgroundColor: "#3f3f46" }}>
               <div ref={playhead} className="absolute inset-0 origin-left" style={{ backgroundColor: AMBER, transform: "scaleX(0)" }} />
               {Array.from({ length: acts + 1 }).map((_, i) => (
