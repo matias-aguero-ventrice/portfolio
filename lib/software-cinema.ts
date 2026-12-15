@@ -9,9 +9,9 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
     skip: "Saltar intro",
     alt: "Escritorio de desarrollo con código en pantalla y un tablero con gráficos naranjas",
     chapters: [
-      { name: "Arquitectura", line: "Multi-tenant, autenticación y pagos pensados desde la base." },
-      { name: "Integraciones", line: "Plataformas conectadas por API REST entre productos del ecosistema." },
-      { name: "Producto", line: "Un CRM corporativo para una red de corredores, operando en producción." },
+      { name: "Arquitectura", line: "Multi-tenant, aislamiento por fila y pagos verificados, desde la primera línea de código." },
+      { name: "Integraciones", line: "La cámara se aleja y aparece el sistema: plataformas conectadas por API REST entre productos." },
+      { name: "Producto", line: "El panorama completo: un CRM corporativo para una red de corredores, operando en producción." },
     ],
     closing: {
       kicker: "Producto y software",
@@ -28,9 +28,9 @@ export const softwareCinema: Record<"es" | "en", CinemaContent> = {
     skip: "Skip intro",
     alt: "A developer desk with code on screen and a dashboard with orange charts",
     chapters: [
-      { name: "Architecture", line: "Multi-tenant, authentication and payments designed from the ground up." },
-      { name: "Integrations", line: "Platforms connected through REST APIs across the products of an ecosystem." },
-      { name: "Product", line: "A corporate CRM for a network of brokers, running in production." },
+      { name: "Architecture", line: "Multi-tenant, row-level isolation and verified payments, from the first line of code." },
+      { name: "Integrations", line: "The camera pulls back and the system appears: platforms connected through REST APIs across products." },
+      { name: "Product", line: "The full picture: a corporate CRM for a network of brokers, running in production." },
     ],
     closing: {
       kicker: "Product and software",
