@@ -16,14 +16,17 @@ export function ContactForm() {
     const formData = new FormData(e.currentTarget);
 
     try {
-      const res = await fetch("/api/contact", {
+      // Web3Forms (plan gratuito) solo acepta envíos desde el navegador; la clave de acceso es pública por diseño.
+      const publicKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+      const payload = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        message: formData.get("message"),
+      };
+      const res = await fetch(publicKey ? "https://api.web3forms.com/submit" : "/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-        }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(publicKey ? { access_key: publicKey, subject: "Nuevo mensaje desde el portfolio", ...payload } : payload),
       });
       const data = await res.json();
 
