@@ -23,11 +23,23 @@ export function ContactForm() {
         email: formData.get("email"),
         message: formData.get("message"),
       };
-      const res = await fetch(publicKey ? "https://api.web3forms.com/submit" : "/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(publicKey ? { access_key: publicKey, subject: "Nuevo mensaje desde el portfolio", ...payload } : payload),
-      });
+      // FormData = "simple request" (sin preflight CORS), como el formulario HTML estándar de Web3Forms.
+      let res: Response;
+      if (publicKey) {
+        const fd = new FormData();
+        fd.append("access_key", publicKey);
+        fd.append("subject", "Nuevo mensaje desde el portfolio");
+        fd.append("name", String(payload.name ?? ""));
+        fd.append("email", String(payload.email ?? ""));
+        fd.append("message", String(payload.message ?? ""));
+        res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: fd });
+      } else {
+        res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      }
       const data = await res.json();
 
       if (data.success) {
