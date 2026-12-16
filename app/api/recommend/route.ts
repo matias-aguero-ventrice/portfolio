@@ -47,21 +47,30 @@ export async function POST(req: NextRequest) {
       stored = false;
     }
 
-    // 2) aviso por email
-    const res = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_KEY,
-        subject: "Nueva recomendación para tu portfolio",
-        from_name: "Portfolio · Recomendaciones",
-        name,
-        ...(email ? { email } : {}),
-        message,
-      }),
-    });
-    const data = await res.json();
-    return NextResponse.json({ success: !!data.success || stored });
+    // 2) aviso por email (best effort: Web3Forms puede rechazar llamadas desde el servidor)
+    let emailed = false;
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "Nueva recomendación para tu portfolio",
+          from_name: "Portfolio · Recomendaciones",
+          name,
+          ...(email ? { email } : {}),
+          message,
+        }),
+      });
+      const data = await res.json();
+      emailed = !!data.success;
+    } catch {
+      emailed = false;
+    }
+    if (!stored && !emailed) {
+      return NextResponse.json({ success: false, error: "Error interno" }, { status: 500 });
+    }
+    return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ success: false, error: "Error interno" }, { status: 500 });
   }
