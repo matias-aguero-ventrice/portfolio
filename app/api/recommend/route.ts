@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { addPending } from "@/lib/recommendations-store";
 
 const WEB3FORMS_KEY = process.env.WEB3FORMS_KEY;
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -24,7 +25,7 @@ export async function POST(req: NextRequest) {
     }
 
     const message = [
-      "NUEVA RECOMENDACION (pendiente de revision, NO publicada)",
+      "NUEVA RECOMENDACION (pendiente de revision, NO publicada). Aprobala en https://www.matiasaguero.dev/admin/recomendaciones",
       "",
       `Nombre: ${name}`,
       `Cargo y empresa: ${role}`,
@@ -37,6 +38,16 @@ export async function POST(req: NextRequest) {
       text,
     ].join("\n");
 
+    // 1) se guarda como pendiente para el panel (si falla, igual se avisa por email)
+    let stored = false;
+    try {
+      await addPending({ name, role, relation, text, email: email || undefined, linkedin: linkedin || undefined });
+      stored = true;
+    } catch {
+      stored = false;
+    }
+
+    // 2) aviso por email
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -50,7 +61,7 @@ export async function POST(req: NextRequest) {
       }),
     });
     const data = await res.json();
-    return NextResponse.json({ success: !!data.success });
+    return NextResponse.json({ success: !!data.success || stored });
   } catch {
     return NextResponse.json({ success: false, error: "Error interno" }, { status: 500 });
   }

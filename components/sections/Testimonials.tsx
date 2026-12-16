@@ -4,10 +4,12 @@ import { TextScramble } from "@/components/TextScramble";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { Bilingual } from "@/components/Bilingual";
 import { translations } from "@/lib/translations";
+import { getApproved } from "@/lib/recommendations-store";
 
 /* Server component: sin JavaScript de hidratacion. Ambos idiomas se renderizan y CSS elige uno. */
-export function Testimonials() {
-  if (translations.es.testimonials.items.length === 0) return null;
+export async function Testimonials() {
+  const approved = await getApproved();
+  if (translations.es.testimonials.items.length === 0 && approved.length === 0) return null;
 
   return (
     <section className="w-full px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
@@ -22,7 +24,10 @@ export function Testimonials() {
             </h2>
 
             <div className="grid gap-4 sm:grid-cols-2">
-              {t.testimonials.items.map((item, i) => (
+              {[
+                ...t.testimonials.items,
+                ...approved.map((a) => ({ quote: t === translations.en ? a.en : a.es, author: a.author, role: a.role })),
+              ].map((item, i) => (
                 <div key={i} className="reveal">
                   <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
                     <blockquote className="relative flex h-full flex-col">
