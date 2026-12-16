@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Quote } from "lucide-react";
 import { TextScramble } from "@/components/TextScramble";
 import { SpotlightCard } from "@/components/SpotlightCard";
@@ -42,6 +43,12 @@ export function Testimonials() {
                 </div>
               ))}
             </div>
+            <p className="mt-6 text-sm" style={{ color: "var(--text-secondary)" }}>
+              {t.testimonials.cta}{" "}
+              <Link href="/recomendar" className="font-medium underline-offset-2 hover:underline" style={{ color: "var(--accent)" }}>
+                {t.testimonials.ctaLink} →
+              </Link>
+            </p>
           </div>
         )}
       </Bilingual>

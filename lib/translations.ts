@@ -176,6 +176,8 @@ const es = {
   },
   testimonials: {
     title: "Recomendaciones",
+    cta: "¿Trabajaste conmigo?",
+    ctaLink: "Dejame tu recomendación",
     items: [
       {
         quote: "Cuando arranc\u00f3, no ten\u00edamos CRM. En dos meses ten\u00edamos un sistema que centraliz\u00f3 toda la operaci\u00f3n: leads, propiedades, corredores, cobranzas. Hoy no podr\u00edamos operar sin lo que construy\u00f3.",
@@ -413,6 +415,8 @@ const en: Translations = {
   },
   testimonials: {
     title: "Recommendations",
+    cta: "Did we work together?",
+    ctaLink: "Leave me a recommendation",
     items: [
       {
         quote: "When he started, we had no CRM. Within two months we had a system that centralized the entire operation: leads, properties, brokers, billing. Today we couldn't operate without what he built.",

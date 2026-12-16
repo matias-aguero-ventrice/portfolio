@@ -17,6 +17,10 @@ export function Footer() {
           <Link href="/novedades" className="underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline">
             Novedades / Updates
           </Link>
+          {" · "}
+          <Link href="/recomendar" className="underline-offset-2 transition-colors hover:text-[var(--accent)] hover:underline">
+            Recomendame / Recommend me
+          </Link>
         </p>
 
         <div className="flex items-center gap-1">
