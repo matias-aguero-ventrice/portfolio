@@ -8,7 +8,7 @@ import { smoothScrollTo } from "@/lib/scroll";
 /* Cada paso: seccion y tiempo de permanencia. Las secciones "cine" se recorren
    despacio, a ritmo de lectura, para que se vean los capitulos del video. */
 type Step = { sel: string; hold: number; cine?: boolean };
-const CINE_MS = 16000;
+const CINE_MS = 12000;
 const steps: Step[] = [
   { sel: "#software", hold: 1400 + CINE_MS + 600, cine: true },
   { sel: "#inicio", hold: 4000 },
