@@ -43,6 +43,16 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     logTitle: "Registro de cambios",
     log: [
       {
+        date: "16 de diciembre de 2026",
+        title: "Recomendaciones y presentación guiada",
+        items: [
+          "Nueva página para dejar una recomendación (con enlace personalizable) y accesos desde el pie de página y la sección de testimonios.",
+          "Las recomendaciones recibidas no se publican solas: quedan pendientes y las apruebo, edito o rechazo desde un panel privado antes de que aparezcan en el sitio.",
+          "La intro de software ahora tiene un botón \"Ver presentación\" que inicia el recorrido guiado por todo el sitio.",
+          "Capítulos de la intro ajustados al video final, y recorrido automático más pausado (12 segundos por video).",
+        ],
+      },
+      {
         date: "15 de diciembre de 2026",
         title: "Software y Made In 3D en video, vista previa de enlaces y CV",
         items: [
@@ -103,6 +113,16 @@ export const changelog: Record<"es" | "en", ChangelogContent> = {
     },
     logTitle: "Change log",
     log: [
+      {
+        date: "16 December 2026",
+        title: "Recommendations and guided tour",
+        items: [
+          "New page to leave a recommendation (with a personalised link), reachable from the footer and the testimonials section.",
+          "Received recommendations are never published automatically: they stay pending and I approve, edit or reject them from a private panel before they appear on the site.",
+          "The software intro now has a \"Watch the tour\" button that starts the guided walkthrough of the whole site.",
+          "Intro chapters adjusted to the final video, and a slower automatic tour (12 seconds per video).",
+        ],
+      },
       {
         date: "15 December 2026",
         title: "Software and Made In 3D on video, link preview and CV",
