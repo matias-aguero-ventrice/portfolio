@@ -11,7 +11,6 @@ const es = {
     contact: "Contacto",
   },
   hero: {
-    badge: "Disponible para nuevas oportunidades",
     headline: "Head of Product & Operations",
     subHeadline: "Producto y operaciones, con profundidad t\u00e9cnica \u2014 en Grupo Propital",
     cta1: "Contactame",
@@ -250,7 +249,6 @@ const en: Translations = {
     contact: "Contact",
   },
   hero: {
-    badge: "Open to new opportunities",
     headline: "Head of Product & Operations",
     subHeadline: "Product and operations, with technical depth \u2014 at Grupo Propital",
     cta1: "Contact me",
