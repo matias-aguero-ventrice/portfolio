@@ -85,16 +85,6 @@ export function Hero() {
                 />
               </div>
               <div className="flex flex-col items-center gap-2">
-                <span
-                  className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
-                  style={{ borderColor: "var(--border)", color: "var(--text-secondary)" }}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                  </span>
-                  {t.hero.badge}
-                </span>
                 <span className="flex items-center gap-1.5 text-sm" style={{ color: "var(--text-secondary)" }}>
                   <MapPin className="h-4 w-4 shrink-0" />
                   {t.hero.location}
