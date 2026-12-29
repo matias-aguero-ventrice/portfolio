@@ -16,6 +16,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/Footer";
 import { SectionDivider } from "@/components/SectionDivider";
 import { Defer } from "@/components/Defer";
+import { AnchorSettle } from "@/components/AnchorSettle";
 
 /* Lazy load de componentes no-criticos (code splitting) */
 const ScrollProgress = dynamic(() => import("@/components/ScrollProgress").then((m) => m.ScrollProgress));
@@ -40,6 +41,7 @@ export default function Home() {
         <PresentationMode />
         <ChatBot />
       </Defer>
+      <AnchorSettle />
       <Navbar />
       <main>
         <Hero />
