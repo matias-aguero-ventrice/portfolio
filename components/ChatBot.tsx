@@ -12,7 +12,7 @@ type Message = {
 const SUGGESTIONS = [
   "Qu\u00e9 tecnolog\u00edas maneja?",
   "Cu\u00e1nto tiempo lleva el CRM en producci\u00f3n?",
-  "Est\u00e1 disponible para trabajar?",
+  "Qu\u00e9 es MiSUPER?",
   "Qu\u00e9 estudi\u00f3?",
 ];
 
