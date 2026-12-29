@@ -160,7 +160,7 @@ const es = {
       {
         title: "T\u00e9cnico Electr\u00f3nico",
         institution: 'E.P.E.T. N.\u00b0 1 "Ing. Rogelio Boero"',
-        period: "2014 \u2014 2019",
+        period: "2013 \u2014 2019",
         badge: "Egresado",
         badgeColor: "green" as const,
       },
@@ -399,7 +399,7 @@ const en: Translations = {
       {
         title: "Electronic Technician",
         institution: 'E.P.E.T. N.\u00b0 1 "Ing. Rogelio Boero"',
-        period: "2014 \u2014 2019",
+        period: "2013 \u2014 2019",
         badge: "Graduated",
         badgeColor: "green" as const,
       },
