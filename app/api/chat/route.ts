@@ -43,7 +43,7 @@ EXPERIENCIA:
    - Tiene panel web, app de celular y portal para proveedores, y sigue vendiendo sin internet
 
 EDUCACIÓN:
-- Técnico Electrónico - E.P.E.T. N.° 1 "Ing. Rogelio Boero" (2014-2019, egresado)
+- Técnico Electrónico - E.P.E.T. N.° 1 "Ing. Rogelio Boero" (2013-2019, egresado)
 - Tecnicatura Universitaria en Programación - UNSJ (2021-2023, 11/20 materias, intención de retomar)
 
 STACK TÉCNICO:
