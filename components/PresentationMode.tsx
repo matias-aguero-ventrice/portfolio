@@ -10,9 +10,9 @@ import { smoothScrollTo } from "@/lib/scroll";
 type Step = { sel: string; hold: number; cine?: boolean };
 const CINE_MS = 12000;
 const steps: Step[] = [
-  { sel: "#software", hold: 1400 + CINE_MS + 600, cine: true },
   { sel: "#inicio", hold: 4000 },
   { sel: "#sobre-mi", hold: 3500 },
+  { sel: "#software", hold: 1400 + CINE_MS + 600, cine: true },
   { sel: "#proyectos", hold: 3500 },
   { sel: "#made-in-3d", hold: 1400 + CINE_MS + 600, cine: true },
   { sel: "#stack", hold: 3500 },
