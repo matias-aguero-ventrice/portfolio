@@ -42,13 +42,13 @@ export default function Home() {
       </Defer>
       <Navbar />
       <main>
-        <SoftwareCinema />
         <Hero />
         <SectionDivider />
         <About />
         <SectionDivider />
         <LazyProductLayers />
         <SectionDivider />
+        <SoftwareCinema />
         <Projects />
         <SectionDivider />
         <Made3DCinema />
