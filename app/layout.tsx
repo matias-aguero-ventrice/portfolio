@@ -20,7 +20,7 @@ const siteUrl = "https://www.matiasaguero.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Mat\u00edas Ag\u00fcero \u2014 Head of Product & Operations",
+  title: "Mat\u00edas Ag\u00fcero \u2014 Desarrollador Full-Stack y Product Manager",
   description:
     "Head of Product & Operations en Grupo Propital, basado en San Juan, Argentina. Lidero producto y operaciones para TuMatch/Orkezto y Numinap, construyendo con Next.js, React, TypeScript y Supabase apalancado en herramientas de IA.",
   keywords: [
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     locale: "es_AR",
     url: siteUrl,
     siteName: "Matias Aguero Ventrice",
-    title: "Mat\u00edas Ag\u00fcero \u2014 Head of Product & Operations",
+    title: "Mat\u00edas Ag\u00fcero \u2014 Desarrollador Full-Stack y Product Manager",
     description:
       "Portfolio y casos de estudio de producto y software. San Juan, Argentina.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mat\u00edas Ag\u00fcero \u2014 Head of Product & Operations",
+    title: "Mat\u00edas Ag\u00fcero \u2014 Desarrollador Full-Stack y Product Manager",
     description:
       "Portfolio y casos de estudio de producto y software. San Juan, Argentina.",
   },

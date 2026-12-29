@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Matías Agüero Ventrice — Head of Product & Operations";
+export const alt = "Matías Agüero Ventrice — Desarrollador Full-Stack y Product Manager";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -44,10 +44,10 @@ export default async function OGImage() {
             Matías Agüero
           </div>
           <div style={{ display: "flex", marginTop: 26, fontSize: 46, fontWeight: 700, color: "#ea580c", lineHeight: 1.15 }}>
-            Head of Product &amp; Operations
+            Desarrollador Full-Stack y Product Manager
           </div>
           <div style={{ display: "flex", marginTop: 22, fontSize: 32, color: "#d4d4d8", lineHeight: 1.3 }}>
-            Producto, operaciones y software
+            Sistemas web y apps. Creador de MiSUPER
           </div>
           <div style={{ display: "flex", marginTop: 38, fontSize: 30, color: "#a1a1aa" }}>
             matiasaguero.dev
