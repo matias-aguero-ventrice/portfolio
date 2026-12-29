@@ -3,10 +3,8 @@
 import Image from "next/image";
 import { m as motion } from "framer-motion";
 import { MapPin, Github, Linkedin, Mail, Download, ChevronDown } from "lucide-react";
-import { TypingText } from "@/components/TypingText";
 import { MagneticButton } from "@/components/MagneticButton";
 import { GridBackground } from "@/components/GridBackground";
-import { CVModal } from "@/components/CVModal";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { useI18n } from "@/lib/i18n";
 import { personalInfo } from "@/lib/data";
@@ -69,9 +67,9 @@ export function Hero() {
       >
         {/* Bloque foto + disponibilidad (2/6, ocupa dos filas) */}
         <motion.div className="md:col-span-2 md:row-span-2" variants={slideUp}>
-          <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-            <div className="relative flex h-full flex-col items-center justify-center gap-5 text-center">
-              <div className="accent-glow relative h-[192px] w-[192px] overflow-hidden rounded-full sm:h-[200px] sm:w-[200px] md:h-[240px] md:w-[240px]"
+          <SpotlightCard className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6">
+            <div className="relative flex h-full flex-col items-center justify-center gap-3 text-center sm:gap-5">
+              <div className="accent-glow relative h-[128px] w-[128px] overflow-hidden rounded-full sm:h-[200px] sm:w-[200px] md:h-[240px] md:w-[240px]"
                 style={{ border: "3px solid var(--accent)" }}
               >
                 <Image
@@ -81,7 +79,7 @@ export function Hero() {
                   className="object-cover"
                   priority
                   fetchPriority="high"
-                  sizes="(max-width: 640px) 192px, (max-width: 768px) 200px, 240px"
+                  sizes="(max-width: 640px) 128px, (max-width: 768px) 200px, 240px"
                 />
               </div>
               <div className="flex flex-col items-center gap-2">
@@ -104,22 +102,33 @@ export function Hero() {
                 {personalInfo.displayName}
               </h1>
 
-              <p className="mt-4 text-lg sm:text-xl" style={{ color: "var(--text-secondary)" }}>
+              <p className="mt-4 text-xl font-semibold sm:text-2xl" style={{ color: "var(--text-primary)" }}>
                 {t.hero.headline}
               </p>
 
-              <div className="mt-2 text-base" style={{ color: "var(--text-secondary)" }}>
-                <TypingText text={t.hero.subHeadline} delay={800} speed={40} />
-              </div>
+              <p className="mt-2 text-base sm:text-lg" style={{ color: "var(--text-secondary)" }}>
+                {t.hero.subHeadline}{" "}
+                {t.hero.creatorOf}{" "}
+                <a
+                  href="https://misuper.ar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold underline underline-offset-4 transition-colors hover:text-[var(--accent)]"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  MiSUPER
+                </a>
+                .
+              </p>
 
-              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+              <div className="mt-6 sm:mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
                 <MagneticButton className="w-full sm:w-auto">
                   <a
-                    href="#contacto"
+                    href="#proyectos"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-all hover:brightness-110 sm:w-auto"
                     style={{ backgroundColor: "var(--accent-strong)" }}
                   >
-                    {t.hero.cta1}
+                    {t.hero.ctaProjects}
                   </a>
                 </MagneticButton>
                 <MagneticButton className="w-full sm:w-auto">
@@ -134,9 +143,13 @@ export function Hero() {
                     {t.hero.cta2}
                   </a>
                 </MagneticButton>
-                <span className="hidden sm:inline-block">
-                  <CVModal />
-                </span>
+                <a
+                  href="#contacto"
+                  className="border-glow-hover inline-flex w-full items-center justify-center rounded-lg border px-6 py-3 text-sm font-medium transition-colors sm:w-auto"
+                  style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
+                >
+                  {t.hero.cta1}
+                </a>
               </div>
             </div>
           </SpotlightCard>
