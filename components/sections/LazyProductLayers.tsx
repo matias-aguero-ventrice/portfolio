@@ -5,7 +5,10 @@ import dynamic from "next/dynamic";
 
 /* "Como construyo" es pesado (animaciones + previews) y queda lejos del primer pantallazo:
    su codigo se descarga recien cuando el visitante se acerca a la seccion. El marcador reserva el alto. */
-const ProductLayers = dynamic(() => import("./ProductLayers").then((m) => m.ProductLayers), { ssr: false });
+const ProductLayers = dynamic(() => import("./ProductLayers").then((m) => m.ProductLayers), {
+  ssr: false,
+  loading: () => <div className="min-h-[820px] w-full sm:min-h-[760px]" aria-hidden="true" />,
+});
 
 export function LazyProductLayers() {
   const ref = useRef<HTMLDivElement>(null);
