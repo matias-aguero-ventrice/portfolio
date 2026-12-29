@@ -11,11 +11,12 @@ const es = {
     contact: "Contacto",
   },
   hero: {
-    headline: "Head of Product & Operations",
-    subHeadline: "Producto y operaciones, con profundidad t\u00e9cnica \u2014 en Grupo Propital",
+    headline: "Desarrollador Full-Stack y Product Manager",
+    subHeadline: "Hago sistemas web y apps, de la idea a que la gente los use.",
+    creatorOf: "Creador de",
+    ctaProjects: "Ver proyectos",
     cta1: "Contactame",
     cta2: "Descargar CV",
-    viewCv: "Ver CV",
     location: "San Juan, Argentina",
   },
   about: {
@@ -249,11 +250,12 @@ const en: Translations = {
     contact: "Contact",
   },
   hero: {
-    headline: "Head of Product & Operations",
-    subHeadline: "Product and operations, with technical depth \u2014 at Grupo Propital",
+    headline: "Full-Stack Developer and Product Manager",
+    subHeadline: "I build web systems and apps, from the idea to people using them.",
+    creatorOf: "Creator of",
+    ctaProjects: "See projects",
     cta1: "Contact me",
     cta2: "Download CV",
-    viewCv: "View CV",
     location: "San Juan, Argentina",
   },
   about: {
