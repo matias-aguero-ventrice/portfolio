@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "react";
 const INTRO_KEY = "intro-seen";
 
 const NAME = "MATÍAS AGÜERO VENTRICE";
-const ROLE = "HEAD OF PRODUCT & OPERATIONS";
+const ROLE = "FULL-STACK DEVELOPER & PRODUCT MANAGER";
 const SCRAMBLE_CHARS =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&";
 const MONO = "var(--font-geist-mono), ui-monospace, monospace";
